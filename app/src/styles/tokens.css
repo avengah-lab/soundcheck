@@ -1,0 +1,85 @@
+/* Design tokens extracted from the approved prototype (prototype/index.html, violet theme). */
+:root {
+  color-scheme: dark;
+  --bg: #14101e;
+  --panel: #241d33;
+  --panel2: #2c233b;
+  --surface-deep: #1a1524;
+  --chrome: #181222;
+  --line: #433653;
+  --line-strong: #514161;
+  --text: #faf5ff;
+  --muted: #c1b6cf;
+  --dim: #a294b3;
+  --accent: #d3b6ff;
+  --accent-hover: #eaddff;
+  --accent-ink: #241733;
+  --accent-soft: #392a4a;
+  --chip-active-bg: #352644;
+  --chip-active-line: #8d6bab;
+  --amber: #ecc67b;
+  --warning-bg: #2d281e;
+  --warning-line: #51452e;
+  --warning-text: #efcf9a;
+  --ok: #8fe3b0;
+  --ok-bg: #1d3328;
+  --danger: #ff9a9a;
+  --coral: #ff9a85;
+  --plot-bg: #1a1521;
+  --plot-line: #3d2c44;
+  --plot-grid: #3b303d;
+  --plot-zero: #6b586a;
+  --plot-label: #b1a4bb;
+  --setting-label: #c1b1d0;
+  --setting-value: #e9d9ff;
+  --type-label: #bda0e7;
+  --radius: 14px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nav-h: 66px;
+  --base-size: 16px;
+  /* source icon colours */
+  --src-vocal-bg: #6b4fca; --src-vocal-fg: #f7efff;
+  --src-drum-bg: #a66a2d; --src-drum-fg: #fff1dc;
+  --src-bass-bg: #247985; --src-bass-fg: #caffff;
+  --src-keys-bg: #3959b2; --src-keys-fg: #dce8ff;
+  --src-guitar-bg: #8d3f61; --src-guitar-fg: #ffe2ef;
+  --src-monitor-bg: #29775d; --src-monitor-fg: #afffe1;
+}
+
+/* Optional brighter, high-contrast daylight theme (outdoor stages). */
+:root[data-theme='daylight'] {
+  color-scheme: light;
+  --bg: #fbf9ff;
+  --panel: #ffffff;
+  --panel2: #f1ebfb;
+  --surface-deep: #f6f2fc;
+  --chrome: #ffffff;
+  --line: #9c8bb3;
+  --line-strong: #6f5b8c;
+  --text: #0e0816;
+  --muted: #33264a;
+  --dim: #4b3d61;
+  --accent: #4b1fa0;
+  --accent-hover: #3a1580;
+  --accent-ink: #ffffff;
+  --accent-soft: #e5d9fb;
+  --chip-active-bg: #e5d9fb;
+  --chip-active-line: #4b1fa0;
+  --warning-bg: #fff3d6;
+  --warning-line: #9a6b00;
+  --warning-text: #4d3500;
+  --ok: #0b5a2d;
+  --ok-bg: #dcf5e6;
+  --danger: #a30000;
+  --coral: #c2361b;
+  --plot-bg: #ffffff;
+  --plot-line: #9c8bb3;
+  --plot-grid: #ddd3ea;
+  --plot-zero: #6f5b8c;
+  --plot-label: #33264a;
+  --setting-label: #33264a;
+  --setting-value: #0e0816;
+  --type-label: #4b1fa0;
+}
+
+:root[data-large-text='true'] { --base-size: 19px; }

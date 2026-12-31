@@ -1,0 +1,47 @@
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { cardsForSource, filterLabel, processorLabels } from '../data';
+import { sourceById } from '../data/sources';
+import { CardTile } from '../components/CardTile';
+import { PageHead } from '../components/ui';
+
+export function SourcePage() {
+  const { sourceId = '' } = useParams();
+  const [params, setParams] = useSearchParams();
+  const source = sourceById.get(sourceId);
+  if (!source) return <div className="empty">Unknown source. <Link to="/">All sources</Link></div>;
+
+  const list = cardsForSource(source.id);
+  const filters = ['All', ...new Set(list.map((c) => filterLabel(c.processorType)))];
+  const active = filters.includes(params.get('filter') ?? '') ? params.get('filter')! : 'All';
+  const shown = list.filter((c) => active === 'All' || filterLabel(c.processorType) === active);
+  const rare = source.rarelyNeeded.filter((r) => active === 'All' || filterLabel(r.processor) === active);
+
+  return (
+    <>
+      <Link className="source-back" to="/">‹ All sources</Link>
+      <div className="source-heading">
+        <span className={`source-icon ${source.kind}`} aria-hidden="true">{source.icon}</span>
+        <div style={{ minWidth: 0 }}>
+          <PageHead title={source.name} />
+          <p className="muted small">Quick reference · {list.length} {list.length === 1 ? 'guide' : 'guides'}</p>
+        </div>
+      </div>
+      <div className="chips source-tabs" role="group" aria-label="Filter by processing">
+        {filters.map((f) => (
+          <button key={f} type="button" className={`chip ${f === active ? 'active' : ''}`} aria-pressed={f === active} onClick={() => setParams(f === 'All' ? {} : { filter: f }, { replace: true })}>{f}</button>
+        ))}
+      </div>
+      <div className="graph-grid">
+        {shown.map((c) => <CardTile key={c.id} card={c} />)}
+        {rare.map((r) => (
+          <article key={r.processor} className="graph-ref rare">
+            <span className="graph-type">{processorLabels[r.processor]}</span>
+            <strong style={{ display: 'block', marginTop: 4 }}>Rarely needed</strong>
+            <p className="muted small" style={{ marginTop: 6 }}>{r.reason}</p>
+          </article>
+        ))}
+      </div>
+      {!shown.length && !rare.length && <div className="empty">No cards for this filter.</div>}
+    </>
+  );
+}

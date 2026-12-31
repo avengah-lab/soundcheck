@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "prototype", "runtimeExecutable": "python3", "runtimeArgs": ["-m","http.server","8080","--directory","prototype"], "port": 8080 },
+    { "name": "app-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix","app","run","dev","--","--port","5173","--strictPort"], "port": 5173 },
+    { "name": "app-preview", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix","app","run","preview","--","--port","4173","--strictPort"], "port": 4173 }
+  ]
+}
