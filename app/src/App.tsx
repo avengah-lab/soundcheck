@@ -26,7 +26,7 @@ function useThemeSync() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.largeText = String(large);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'daylight' ? '#ffffff' : '#181222');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'daylight' ? '#ffffff' : '#151311');
   }, [theme, large]);
 }
 

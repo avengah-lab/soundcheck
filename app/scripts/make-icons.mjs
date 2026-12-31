@@ -9,8 +9,8 @@ const svg = await readFile(dir + 'icon.svg', 'utf8');
 const targets = [
   { file: 'icon-192.png', size: 192, pad: 0, bg: 'transparent' },
   { file: 'icon-512.png', size: 512, pad: 0, bg: 'transparent' },
-  { file: 'apple-touch-icon.png', size: 180, pad: 0, bg: '#14101e' },
-  { file: 'icon-maskable-512.png', size: 512, pad: 0.12, bg: '#d3b6ff' }
+  { file: 'apple-touch-icon.png', size: 180, pad: 0, bg: '#121110' },
+  { file: 'icon-maskable-512.png', size: 512, pad: 0.12, bg: '#121110' }
 ];
 const browser = await chromium.launch();
 const page = await browser.newPage();

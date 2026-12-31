@@ -113,10 +113,12 @@ function CardBody({ cardId, onClose }: { cardId: string; onClose: () => void }) 
             <EqChart example={card.eqExample} size="big" title={card.title} />
             <p className="chart-caption">{card.eqExample.caption}</p>
             {card.eqExample.kind === 'response' && card.eqExample.bands && (
-              <table className="band-table mt" aria-label="Bands drawn in the example curve">
-                <thead><tr><th>Example band (as drawn)</th></tr></thead>
-                <tbody>{card.eqExample.bands.map((b, i) => <tr key={i}><td>{describeBand(b)}{b.note ? ` — ${b.note}` : ''}</td></tr>)}</tbody>
-              </table>
+              <details className="disclosure">
+                <summary>Bands in this example curve</summary>
+                <table className="band-table" aria-label="Bands drawn in the example curve">
+                  <tbody>{card.eqExample.bands.map((b, i) => <tr key={i}><td>{describeBand(b)}{b.note ? ` — ${b.note}` : ''}</td></tr>)}</tbody>
+                </table>
+              </details>
             )}
           </>
         )}

@@ -101,6 +101,7 @@ export const audioSource = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
   group: z.enum(['vocals', 'drums', 'instruments', 'utility']),
+  /** Short channel label, written like console tape (e.g. LD VOX). */
   icon: z.string(),
   kind: z.enum(['vocal', 'drum', 'bass', 'keys', 'guitar', 'monitor']),
   aliases: z.array(z.string()),
