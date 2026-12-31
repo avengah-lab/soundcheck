@@ -29,7 +29,7 @@ const mobileItems = [
   { to: '/saved', icon: '☆', label: 'Saved' },
   { to: '/more', icon: '⋯', label: 'More' }
 ];
-const moreRoutes = ['/more', '/troubleshoot', '/festival', '/tools', '/artists', '/glossary', '/packs', '/settings', '/coverage'];
+const moreRoutes = ['/more', '/install', '/troubleshoot', '/festival', '/tools', '/artists', '/glossary', '/packs', '/settings', '/coverage'];
 
 function useOnline() {
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);

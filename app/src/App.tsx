@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom';
+import { InstallPage } from './pages/InstallPage';
 import { Layout } from './components/Layout';
 import { CardDetailModal } from './components/CardDetail';
 import { ToastProvider } from './components/ui';
@@ -55,11 +56,12 @@ export function App() {
           <Route path="/tools/:tool" element={<ToolsPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/more" element={<MorePage />} />
+          <Route path="/install" element={<InstallPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/coverage" element={<CoveragePage />} />
           {/* Deep link straight to a card: show it over the Mix home. */}
           <Route path="/card/:id" element={<MixHome />} />
-          <Route path="*" element={<div className="empty">Page not found. <a href="/">Go to Mix reference</a></div>} />
+          <Route path="*" element={<div className="empty">Page not found. <Link to="/">Go to Mix reference</Link></div>} />
         </Routes>
       </Layout>
       {location.pathname.startsWith('/card/') && (

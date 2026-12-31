@@ -185,3 +185,22 @@ test.describe('offline', () => {
     await context.setOffline(false);
   });
 });
+
+test.describe('install help', () => {
+  test('first visit shows add-to-home-screen steps; dismissing remembers it; More reopens them', async ({ page }) => {
+    await page.goto('/');
+    const panel = page.getByRole('region', { name: 'Add SoundCheck to your home screen' });
+    await expect(panel).toBeVisible();
+    await panel.getByRole('tab', { name: 'iPhone' }).click();
+    await expect(panel.getByText('Add to Home Screen')).toBeVisible();
+    await panel.getByRole('tab', { name: 'Android' }).click();
+    await expect(panel.getByText(/Install app/)).toBeVisible();
+    await panel.getByRole('button', { name: 'Got it' }).click();
+    await expect(panel).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Mix reference' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Add SoundCheck to your home screen' })).toHaveCount(0);
+    await page.goto('/install');
+    await expect(page.getByRole('region', { name: 'Add SoundCheck to your home screen' })).toBeVisible();
+  });
+});

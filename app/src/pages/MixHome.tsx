@@ -5,6 +5,8 @@ import { sourceGroups } from '../data/sources';
 import { CardGrid } from '../components/CardTile';
 import { CardLink, PageHead } from '../components/ui';
 import { useUser } from '../lib/storage/userStore';
+import { InstallPanel } from '../components/InstallPanel';
+import { installSeen, isStandalone, markInstallSeen } from '../lib/install';
 
 const quick = [
   { to: '/console', icon: '▣', title: 'Console Assistant', desc: 'Find controls on unfamiliar desks' },
@@ -19,6 +21,7 @@ export function MixHome() {
   const view = params.get('view') === 'processing' ? 'processing' : 'sources';
   const tabId = processingTabs.some((t) => t.id === params.get('tab')) ? params.get('tab')! : 'eq';
   const [q, setQ] = useState('');
+  const [showInstall, setShowInstall] = useState(() => !isStandalone() && !installSeen());
   const history = useUser((s) => s.history);
   const recent = history.map((h) => cardById.get(h.cardId)).filter(Boolean).slice(0, 6);
 
@@ -31,6 +34,7 @@ export function MixHome() {
       <PageHead title="Mix reference" desc="Find a source or processing setting.">
         <Link className="btn secondary desktop-only" to="/artists">My artists</Link>
       </PageHead>
+      {showInstall && <InstallPanel compact onClose={() => { markInstallSeen(); setShowInstall(false); }} />}
       <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); navigate(`/library?q=${encodeURIComponent(q)}`); }}>
         <span className="icon" aria-hidden="true">⌕</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the sound library" placeholder="Search e.g. muddy vocal, kick, feedback" enterKeyHint="search" />

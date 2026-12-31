@@ -281,3 +281,15 @@ details.disclosure > div { padding-bottom: 14px; }
 .gain-box .gain-need { font-size: 0.875rem; margin-left: auto; }
 .gain-box p { margin: 0 0 10px; }
 :root[data-theme='daylight'] .gain-box { border-color: var(--line); }
+
+/* Install-to-home-screen help */
+.install-panel { position: relative; background: var(--surface); border: 1px solid var(--accent); border-radius: 14px; padding: 16px; margin: 0 0 16px; }
+.install-panel h2 { font-size: 1.125rem; margin: 0 0 2px; padding-right: 36px; }
+.install-head { display: flex; gap: 12px; align-items: center; }
+.install-head img { border-radius: 10px; flex: none; }
+.install-close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); font-size: 1.5rem; cursor: pointer; border-radius: 10px; }
+.install-tabs { margin: 12px 0 4px; }
+.install-steps { margin: 10px 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.install-steps li::marker { font-weight: 800; color: var(--accent); }
+.install-panel .key { display: inline-block; min-width: 1.6em; text-align: center; border: 1px solid var(--line); border-radius: 6px; padding: 0 4px; }
+.install-panel > p { margin: 8px 0; }

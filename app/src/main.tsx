@@ -6,6 +6,9 @@ import './styles/app.css';
 import { App } from './App';
 import { PwaStatus } from './components/PwaStatus';
 import { initUserStore } from './lib/storage/userStore';
+import { captureInstallPrompt } from './lib/install';
+
+captureInstallPrompt();
 
 // Load local user data first (fast, IndexedDB). Content is bundled, so the UI renders immediately after.
 initUserStore().finally(() => {
