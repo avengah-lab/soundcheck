@@ -82,6 +82,19 @@ This uses the same setup as the family shopping list. `.github/workflows/deploy-
 
 Updates: push to `main`. The app shows "An update is ready" and applies it when you tap **Update now**, so your saved data is kept.
 
+## Or: Firebase Hosting (like Fairwayz)
+
+`firebase.json` serves `dist/` at the site root, sends deep links to the app, and stops `sw.js` and `index.html` from being cached, so updates arrive promptly. Because SoundCheck needs no database, only Hosting is used (the free Spark plan).
+
+```bash
+npm install -g firebase-tools
+firebase login
+npm run build
+firebase deploy --only hosting --project <your-project-id>
+```
+
+Then open `https://<project-id>.web.app` on your phone and add it to the home screen, as above.
+
 ## Deployment options (other hosts)
 
 `dist/` is a static site plus `sw.js`. Any static host with HTTPS works: Netlify, Vercel, Cloudflare Pages, GitHub Pages, or S3 with CloudFront. Configure an SPA fallback to `/index.html` and serve `sw.js` with `Cache-Control: no-cache`. The coach server is optional and has to run somewhere that keeps the key server-side (a serverless function or a small Node host), reached at `/api/coach`.
