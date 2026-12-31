@@ -42,7 +42,7 @@ export function InstallPanel({ onClose, compact = false }: { onClose?: () => voi
         </ol>
       )}
       {result && <p className="small" role="status">{result}</p>}
-      <p className="muted small">Open it once with signal so everything downloads. After that it works offline.</p>
+      <p className="muted small">Open it once with signal so everything downloads. After that it works without signal too.</p>
       {onClose && <button type="button" className="btn secondary" onClick={onClose}>Got it</button>}
     </section>
   );

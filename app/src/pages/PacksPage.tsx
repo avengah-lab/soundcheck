@@ -36,7 +36,7 @@ export function PacksPage() {
       <div className={offline === 'ready' ? 'note-ok' : 'warning'} role="status">
         {offline === 'ready' && 'Offline ready: the app, all reference cards and every console pack below are stored on this device. They will load without a connection.'}
         {offline === 'checking' && 'Checking offline storage…'}
-        {offline === 'not-installed' && 'Not yet stored for offline use. Open the app once over HTTPS (or localhost) with a connection and wait for the “Ready to work offline” message.'}
+        {offline === 'not-installed' && 'Not yet stored for offline use. Open the app once over HTTPS (or localhost) with a connection and wait for the “Saved to your phone” message.'}
         {offline === 'unsupported' && 'This browser cannot store the app offline (service workers unavailable — e.g. plain HTTP on a LAN address). Use HTTPS to install.'}
       </div>
       <p className="mini mt">Packs are versioned with the app: an app update replaces packs atomically and never deletes your saved data. “Pin” marks packs you rely on, so you can see them first and include them in backups.</p>

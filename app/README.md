@@ -41,7 +41,7 @@ npm run preview:https
 3. Install it:
    - iOS: Share, then "Add to Home Screen".
    - Android: ⋮ menu, then "Install app" / "Add to Home screen".
-4. Wait for "Ready to work offline" to appear, then turn on airplane mode and reopen the app. It should still load.
+4. Wait for "Saved to your phone" to appear, then turn on airplane mode and reopen the app. It should still load.
 
 For quick layout checks without PWA features, `npm run dev -- --host` also works over plain HTTP.
 
@@ -78,7 +78,7 @@ This uses the same setup as the family shopping list. `.github/workflows/deploy-
 3. On your phone, open the Pages URL:
    - iPhone (Safari): Share, then **Add to Home Screen**.
    - Android (Chrome): ⋮ menu, then **Install app**.
-4. Open it once while online so everything downloads ("Ready to work offline" appears). After that it works with no signal.
+4. Open it once while online so everything downloads ("Saved to your phone" appears). After that it works with no signal.
 
 Updates: push to `main`. The app shows "An update is ready" and applies it when you tap **Update now**, so your saved data is kept.
 

@@ -15,7 +15,7 @@ export function PwaStatus() {
   if (!offlineReady && !needRefresh) return null;
   return (
     <div className="toast" role="status" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', bottom: 'calc(var(--nav-h) + 16px + env(safe-area-inset-bottom))' }}>
-      <span>{needRefresh ? 'An update is ready. Your saved data is kept.' : 'Ready to work offline.'}</span>
+      <span>{needRefresh ? 'An update is ready. Your saved data is kept.' : 'Saved to your phone: SoundCheck now works even without signal.'}</span>
       {needRefresh && <button className="btn" onClick={() => updateServiceWorker(true)}>Update now</button>}
       <button className="btn secondary" onClick={() => { setOfflineReady(false); setNeedRefresh(false); }}>{needRefresh ? 'Later' : 'OK'}</button>
     </div>
