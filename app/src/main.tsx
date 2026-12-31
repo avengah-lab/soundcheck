@@ -11,7 +11,7 @@ import { initUserStore } from './lib/storage/userStore';
 initUserStore().finally(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
         <App />
         <PwaStatus />
       </BrowserRouter>

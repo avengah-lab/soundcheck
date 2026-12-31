@@ -69,7 +69,20 @@ The Console page always gives an offline answer built from local data. An online
 
 Using a paid provider incurs costs on your account, so it is an explicit opt-in step for you.
 
-## Deployment options (not deployed)
+## Install on your phone (GitHub Pages)
+
+This uses the same setup as the family shopping list. `.github/workflows/deploy-pages.yml` builds the app with `BASE_PATH=/soundcheck/` and publishes it to `https://<github-user>.github.io/soundcheck/` on every push to `main`.
+
+1. Create a public GitHub repo named `soundcheck` and push this folder's repo to it.
+2. In the repo, go to **Settings → Pages** and set **Source: GitHub Actions**.
+3. On your phone, open the Pages URL:
+   - iPhone (Safari): Share, then **Add to Home Screen**.
+   - Android (Chrome): ⋮ menu, then **Install app**.
+4. Open it once while online so everything downloads ("Ready to work offline" appears). After that it works with no signal.
+
+Updates: push to `main`. The app shows "An update is ready" and applies it when you tap **Update now**, so your saved data is kept.
+
+## Deployment options (other hosts)
 
 `dist/` is a static site plus `sw.js`. Any static host with HTTPS works: Netlify, Vercel, Cloudflare Pages, GitHub Pages, or S3 with CloudFront. Configure an SPA fallback to `/index.html` and serve `sw.js` with `Cache-Control: no-cache`. The coach server is optional and has to run somewhere that keeps the key server-side (a serverless function or a small Node host), reached at `/api/coach`.
 

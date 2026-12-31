@@ -18,7 +18,7 @@ export async function askOnline(req: CoachRequest, opts: { timeoutMs?: number; f
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? 20000);
   try {
-    const res = await (opts.fetchImpl ?? fetch)('/api/coach', {
+    const res = await (opts.fetchImpl ?? fetch)(`${import.meta.env.BASE_URL}api/coach`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(parsed.data), signal: ctrl.signal
     });
     if (res.status === 404 || res.status === 502 || res.status === 503) return { ok: false, reason: 'unavailable', message: 'The online coach is not running or not configured. Showing offline guidance.' };
