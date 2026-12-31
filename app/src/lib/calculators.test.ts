@@ -56,3 +56,20 @@ describe('calculators — validation', () => {
     expect(ratioToDb(0).ok).toBe(false);
   });
 });
+
+describe('reggae / R&B tempo range (65–85 BPM) used on the dub delay card', () => {
+  const ms = (bpm: number, id: string) => {
+    const r = tempoDelays(bpm);
+    if (!r.ok) throw new Error(r.error);
+    return Math.round(r.value.find((d) => d.id === id)!.ms);
+  };
+  it.each([
+    [65, 923, 692, 308],
+    [75, 800, 600, 267],
+    [85, 706, 529, 235]
+  ])('%i BPM → quarter %i, dotted eighth %i, eighth triplet %i ms', (bpm, q, d8, t8) => {
+    expect(ms(bpm, 'quarter')).toBe(q);
+    expect(ms(bpm, 'dotted-eighth')).toBe(d8);
+    expect(ms(bpm, 'eighth-triplet')).toBe(t8);
+  });
+});

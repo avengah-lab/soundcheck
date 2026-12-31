@@ -4,6 +4,7 @@ import { vocalCards } from './content/vocals';
 import { drumCards } from './content/drums';
 import { instrumentCards } from './content/instruments';
 import { fxCards, monitorCards, utilityCards } from './content/fxUtility';
+import { genreCards } from './content/genres';
 import { sources, sourceById } from './sources';
 import { consoleModels } from './consoles/models';
 import { consoleTasks } from './consoles/tasks';
@@ -12,7 +13,7 @@ import { sourceRefs } from './consoles/sourceRefs';
 import { symptoms } from './symptoms';
 import { glossary } from './glossary';
 
-export const cards: Card[] = [...vocalCards, ...drumCards, ...instrumentCards, ...fxCards, ...monitorCards, ...utilityCards];
+export const cards: Card[] = [...vocalCards, ...drumCards, ...instrumentCards, ...fxCards, ...monitorCards, ...utilityCards, ...genreCards];
 export const cardById = new Map(cards.map((c) => [c.id, c]));
 
 export const processorLabels: Record<ProcessorType, string> = {

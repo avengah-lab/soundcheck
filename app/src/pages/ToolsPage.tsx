@@ -42,7 +42,7 @@ export function ToolsPage() {
 }
 
 function TempoTool() {
-  const [bpm, setBpm] = useState('120');
+  const [bpm, setBpm] = useState('75');
   const [taps, setTaps] = useState<number[]>([]);
   const r = tempoDelays(bpm);
   const tap = () => {
@@ -59,7 +59,11 @@ function TempoTool() {
       <h2>Tempo delay</h2>
       <p>Quarter note = 60000 ÷ BPM ms. Use for delay times and release timing.</p>
       <NumberField id="bpm" label="Tempo" unit="BPM" value={bpm} onChange={setBpm} min={1} />
-      <button className="btn secondary" type="button" onClick={tap}>Tap tempo</button>
+      <div className="chips" role="group" aria-label="Reggae and R&B tempos">
+        {['65', '70', '75', '80', '85'].map((b) => <button key={b} type="button" className={`chip ${bpm === b ? 'active' : ''}`} aria-pressed={bpm === b} onClick={() => setBpm(b)}>{b}</button>)}
+        <button className="chip" type="button" onClick={tap}>Tap tempo</button>
+      </div>
+      <p className="muted small">Most reggae and R&B here sits at 65–85 BPM. If tap tempo reads 130–170, the band is counting double time: halve it.</p>
       {r.ok ? (
         <div className="metricgrid" aria-live="polite">
           {r.value.map((d) => <div className="metric" key={d.id}><span>{d.label}</span><strong>{d.ms.toFixed(1)} ms</strong></div>)}

@@ -27,7 +27,7 @@ export const instrumentCards = [
       br('Bass inaudible on small PA', 'Add definition around 700 Hz–1.5 kHz rather than more lows.')
     ],
     safetyNotes: ['Large low boosts eat amplifier and subwoofer headroom.'],
-    applicableGenres: ['Reggae', 'R&B / soul', 'Pop', 'Rock'],
+    applicableGenres: ['Reggae', 'R&B / soul'],
     consoleTaskId: 'hpf-eq',
     relatedCardIds: ['bass-comp', 'kick-eq', 'bass-di-amp']
   }),
@@ -268,7 +268,7 @@ export const instrumentCards = [
     ],
     adjustmentBranches: [br('Hum from laptop', 'Use a DI with ground lift, or run the laptop on battery as a test.'), br('Tracks drown vocals', 'See "Tracks vs vocals" card; lower tracks and carve space.')],
     safetyNotes: ['Do not change playback routing mid-show without a coordinated test.', 'Click in the PA at show level is a serious failure; verify assignment with faders up but outputs muted.'],
-    applicableGenres: ['R&B / soul', 'Reggae', 'Pop'],
+    applicableGenres: ['R&B / soul', 'Reggae'],
     consoleTaskId: 'input-patch',
     relatedCardIds: ['tracks-vocal-space', 'tracks-ducking']
   }),
@@ -293,7 +293,7 @@ export const instrumentCards = [
     startingSteps: ['Lower the tracks level first; most masking is level.', 'Apply a broad, small cut on the tracks in the vocal presence region.', 'If available, ask for a stem without backing vocals or lead guide.', 'Consider gentle vocal-keyed ducking for dense songs.'],
     adjustmentBranches: [br('Still masked', 'Try vocal-keyed sidechain ducking on the tracks (see card).'), br('Tracks lose excitement', 'Narrow the cut or reduce depth; ride levels per song.')],
     safetyNotes: ['Check that cuts on tracks do not remove essential bass or click info for monitors (tap points).'],
-    applicableGenres: ['R&B / soul', 'Reggae', 'Pop'],
+    applicableGenres: ['R&B / soul', 'Reggae'],
     consoleTaskId: 'hpf-eq',
     relatedCardIds: ['tracks-ducking', 'lead-vocal-eq']
   }),

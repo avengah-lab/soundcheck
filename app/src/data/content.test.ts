@@ -60,3 +60,23 @@ describe('console guides honesty', () => {
     expect(findGuide('midas-m32r', 'compressor')).toBeUndefined();
   });
 });
+
+describe('genre focus', () => {
+  it('only reggae and R&B genres are tagged', async () => {
+    const { cards } = await import('./index');
+    const genres = new Set(cards.flatMap((c) => c.applicableGenres));
+    expect([...genres].sort()).toEqual(['R&B / soul', 'Reggae']);
+  });
+  it('genre cards cite the references they draw numbers from', async () => {
+    const { cardById } = await import('./index');
+    for (const id of ['reggae-kick-bass', 'reggae-skank-bubble', 'reggae-dub-delay', 'rnb-vocal-space']) {
+      expect(cardById.get(id)?.sourceRefs.length).toBeGreaterThan(0);
+    }
+  });
+  it('every non-utility source has gain guidance', async () => {
+    const { sources } = await import('./index');
+    const { gainBySource } = await import('./gainTargets');
+    const missing = sources.filter((s) => !['monitors', 'gain', 'routing'].includes(s.id) && !gainBySource[s.id]).map((s) => s.id);
+    expect(missing).toEqual([]);
+  });
+});

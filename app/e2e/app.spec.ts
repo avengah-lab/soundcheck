@@ -76,6 +76,7 @@ test.describe('core flows', () => {
     await page.getByRole('button', { name: 'FX' }).click();
     const link = page.getByRole('link', { name: 'View guide: Slapback vocal delay' });
     await link.scrollIntoViewIfNeeded();
+    await link.click({ trial: true }); // let Playwright do any actionability scrolling before we measure
     const y = await page.evaluate(() => window.scrollY);
     if (test.info().project.name !== 'desktop') expect(y).toBeGreaterThan(0); // desktop list fits on screen
     await link.click();

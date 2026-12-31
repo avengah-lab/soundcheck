@@ -33,7 +33,7 @@ export const drumCards = [
       br('Reggae / dub: kick should be round and deep', 'Use less click, keep weight around 50–70 Hz, let the bass own the sub.')
     ],
     safetyNotes: ['Boosting sub-bass cannot repair a poor source or acoustic cancellation, and wastes amplifier headroom.'],
-    applicableGenres: ['Reggae', 'R&B / soul', 'Pop', 'Rock'],
+    applicableGenres: ['Reggae', 'R&B / soul'],
     consoleTaskId: 'hpf-eq',
     relatedCardIds: ['kick-comp', 'bass-eq', 'kick-gate']
   }),
@@ -120,7 +120,7 @@ export const drumCards = [
     startingSteps: ['Listen to the drummer\'s quietest playing first.', 'If ghost notes matter (common in R&B/reggae), use a small range or skip the gate.', 'Set threshold with real playing, not single test hits.'],
     adjustmentBranches: [br('Hi-hat triggers the gate', 'Use the key filter (if available) tuned to the snare body.'), br('Ghost notes vanish', 'Bypass the gate.')],
     safetyNotes: ['An aggressive gate may cut ghost notes and soft rolls.'],
-    applicableGenres: ['Rock', 'Pop'],
+    applicableGenres: [],
     consoleTaskId: 'gate'
   }),
   card({

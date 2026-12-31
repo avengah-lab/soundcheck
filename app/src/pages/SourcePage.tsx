@@ -2,7 +2,8 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { cardsForSource, filterLabel, processorLabels } from '../data';
 import { sourceById } from '../data/sources';
 import { CardTile } from '../components/CardTile';
-import { PageHead } from '../components/ui';
+import { CardLink, PageHead } from '../components/ui';
+import { GAIN_TARGET, gainBySource, gainNeedLabel } from '../data/gainTargets';
 
 export function SourcePage() {
   const { sourceId = '' } = useParams();
@@ -14,6 +15,7 @@ export function SourcePage() {
   const filters = ['All', ...new Set(list.map((c) => filterLabel(c.processorType)))];
   const active = filters.includes(params.get('filter') ?? '') ? params.get('filter')! : 'All';
   const shown = list.filter((c) => active === 'All' || filterLabel(c.processorType) === active);
+  const gain = gainBySource[source.id];
   const rare = source.rarelyNeeded.filter((r) => active === 'All' || filterLabel(r.processor) === active);
 
   return (
@@ -26,6 +28,13 @@ export function SourcePage() {
           <p className="muted small">Quick reference · {list.length} {list.length === 1 ? 'guide' : 'guides'}</p>
         </div>
       </div>
+      {gain && (
+        <details className="gain-box">
+          <summary><span className="gain-label">Input gain</span><strong>{GAIN_TARGET.peak}</strong><span className="gain-need">{gainNeedLabel[gain.need]}</span></summary>
+          <p className="small">{gain.note}</p>
+          <p className="muted small">The meter target is the same for every channel; the preamp gain to reach it differs by mic, player and console, so no fixed gain number is given. {GAIN_TARGET.note} <CardLink id="gain-headroom">Gain staging guide</CardLink></p>
+        </details>
+      )}
       <div className="chips source-tabs" role="group" aria-label="Filter by processing">
         {filters.map((f) => (
           <button key={f} type="button" className={`chip ${f === active ? 'active' : ''}`} aria-pressed={f === active} onClick={() => setParams(f === 'All' ? {} : { filter: f }, { replace: true })}>{f}</button>

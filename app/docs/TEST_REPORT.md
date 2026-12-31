@@ -5,8 +5,8 @@ These are actual results from this build, on Node 26.14 / macOS.
 | Check | Command | Result |
 |---|---|---|
 | Typecheck | `npm run typecheck` | Pass |
-| Unit + integration | `npm test` | 8 files, 85 tests passed |
-| Content validation | `npm run content:check` | 54 cards, 10 console guides, 0 issues |
+| Unit + integration | `npm test` | 8 files, 91 tests passed |
+| Content validation | `npm run content:check` | 58 cards, 10 console guides, 0 issues |
 | Production build | `npm run build` | Pass. JS 661 kB (202 kB gzip), precache 16 entries (696 KiB) |
 | Secret scan of `dist/` | `grep -rE "AI_API_KEY\|x-api-key\|sk-ant" dist` | No matches |
 | E2E (Playwright) | `npm run test:e2e` | 132 passed, 4 skipped, on two consecutive runs. The skipped tests are desktop-only or phone-only checks on the other viewports. |

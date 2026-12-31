@@ -34,7 +34,7 @@ export const fxCards = [
     startingSteps: ['Select a plate-style reverb on a dedicated FX bus.', 'Use a post-fader send; verify the return routes only where intended.', 'Adjust pre-delay and decay in the room.', 'Set wet level against the dry vocal for intelligibility.'],
     adjustmentBranches: [br('Sibilance splashes', 'De-ess before the send, or LPF the return.')],
     safetyNotes: ['Shorten decay in lively rooms.'],
-    applicableGenres: ['R&B / soul', 'Gospel', 'Pop'],
+    applicableGenres: ['R&B / soul'],
     consoleTaskId: 'fx-send'
   }),
   card({
@@ -49,7 +49,7 @@ export const fxCards = [
     startingSteps: ['Choose a division (quarter, dotted eighth, eighth) — use the Tempo delay tool or tap tempo.', 'Put the delay on a dedicated return; send post-fader.', 'Filter the repeats (HPF/LPF) to keep them behind the vocal.', 'Ride the send on phrase endings rather than leaving it up.'],
     adjustmentBranches: [br('Repeats clutter the lyrics', 'Lower feedback, shorter division, or only throw the send on last words.'), br('Reggae / dub throws', 'Use longer feedback deliberately on specific phrases, then pull the send back.')],
     safetyNotes: ['Check routing before raising the return; never send a return back into its own input (feedback loop).'],
-    applicableGenres: ['Reggae', 'R&B / soul', 'Pop'],
+    applicableGenres: ['Reggae', 'R&B / soul'],
     consoleTaskId: 'tempo-delay',
     relatedCardIds: ['vocal-slapback']
   }),

@@ -34,7 +34,7 @@ export const vocalCards = [
       br('Feedback appears after a boost', 'Undo the boost; pull that band back and check monitor sends.')
     ],
     safetyNotes: ['Never boost presence blindly; every boost in a wedge or near a PA reduces gain-before-feedback.'],
-    applicableGenres: ['R&B / soul', 'Reggae', 'Pop', 'Rock'],
+    applicableGenres: ['R&B / soul', 'Reggae'],
     consoleTaskId: 'hpf-eq',
     relatedCardIds: ['lead-vocal-comp', 'lead-vocal-deess', 'tracks-vocal-space']
   }),
@@ -68,7 +68,7 @@ export const vocalCards = [
       br('Shelf makes breaths or sibilance obvious', 'Reduce the shelf and check the de-esser instead.')
     ],
     safetyNotes: ['Air shelves add level in the same range as sibilance and cymbal bleed; listen in the full mix.'],
-    applicableGenres: ['R&B / soul', 'Reggae', 'Gospel'],
+    applicableGenres: ['R&B / soul', 'Reggae'],
     consoleTaskId: 'hpf-eq',
     relatedCardIds: ['lead-vocal-eq', 'lead-vocal-deess']
   }),
@@ -97,9 +97,10 @@ export const vocalCards = [
       br('Peaks still leap out', 'Lower threshold slightly or raise ratio toward 4:1; avoid more than about 8 dB GR live.')
     ],
     safetyNotes: ['Heavy compression plus makeup gain reduces gain-before-feedback in wedges; check monitor tap points before adding makeup.'],
-    applicableGenres: ['R&B / soul', 'Reggae', 'Pop', 'Rock'],
+    applicableGenres: ['R&B / soul', 'Reggae'],
     consoleTaskId: 'compressor',
-    relatedCardIds: ['lead-vocal-eq', 'vocal-breaths']
+    relatedCardIds: ['lead-vocal-eq', 'vocal-breaths', 'rnb-vocal-space'],
+    sourceRefs: ['tf-reggae-foh', 'mm-rnb-vocals']
   }),
   card({
     id: 'lead-vocal-deess',
@@ -188,7 +189,7 @@ export const vocalCards = [
       br('One voice stands out', 'Lower its level first; then compare EQ with the others.')
     ],
     safetyNotes: ['Several open vocal mics reduce gain-before-feedback; mute harmony mics when not in use.'],
-    applicableGenres: ['R&B / soul', 'Reggae', 'Gospel', 'Pop'],
+    applicableGenres: ['R&B / soul', 'Reggae'],
     consoleTaskId: 'hpf-eq',
     relatedCardIds: ['bgv-comp', 'bgv-group']
   }),

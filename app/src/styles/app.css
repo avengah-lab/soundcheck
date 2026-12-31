@@ -272,3 +272,12 @@ details.disclosure > div { padding-bottom: 14px; }
   .source-tile strong { font-size: 0.875rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Per-source input gain strip */
+.gain-box { background: var(--surface-deep); border: 1px solid #4a3858; border-radius: 10px; margin: 0 0 12px; padding: 0 12px; }
+.gain-box summary { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; cursor: pointer; padding: 8px 0; }
+.gain-box .gain-label { font-size: 0.8125rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.gain-box strong { color: var(--accent); }
+.gain-box .gain-need { font-size: 0.875rem; margin-left: auto; }
+.gain-box p { margin: 0 0 10px; }
+:root[data-theme='daylight'] .gain-box { border-color: var(--line); }
