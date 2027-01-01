@@ -22,8 +22,10 @@ export type RefChannel = {
   studio: string[];
   /** live console version */
   console?: { hpf?: { freq: number; slope: 12 | 18 | 24 }; bands: EqBand[] };
-  /** dynamics: session and live substitute */
+  /** dynamics used in the studio session */
   dynamics?: string[];
+  /** dynamics to set on the desk; typical = general reggae starting point, not from the session */
+  desk?: { label: 'Comp' | 'Gate'; text: string; typical?: boolean }[];
   /** live cautions and tips */
   live: string[];
 };
@@ -49,7 +51,7 @@ export const referenceMixes: RefMix[] = [
     summary:
       'Drum settings from a Modern Reggae Drummer session (sampled kit, 72 BPM), read from your screenshots and converted to settings you can dial in on a live desk.',
     session: [
-      'Sampled drum instrument with separate outputs: kick, snare top, snare bottom, cross-stick, hi-hat, three toms, timbale, overhead L/R.',
+      'Sampled drum instrument with separate outputs: kick, snare top, snare bottom, cross-stick, hi-hat, high and low toms, timbale, overhead L/R.',
       'Every channel goes to one drum bus: PuigTec EQ → L1 limiter → a second PuigTec left flat (used for tone only).',
       'Session tempo 72 BPM.',
       'Graph values are read off the screenshots, so treat them as close, not exact. The cross-stick channel has no plugins, and the second kick EQ and the right overhead were not in the screenshots.'
@@ -62,9 +64,14 @@ export const referenceMixes: RefMix[] = [
           'Keeps 40–70 Hz at full level (a +12 dB bell at ~58 Hz balances the cuts around it).',
           'Narrow −30 dB notch at ~107 Hz; wide cuts from 120 Hz up. The result is about −33 dB at 150–200 Hz, −20 dB at 400 Hz, −10 dB at 1 kHz.',
           '+3 dB wide at ~3.1 kHz for the beater.',
-          'A second Pro-Q 3 on the channel was not shown.'
+          'A second Pro-Q 3 on the channel was not shown.',
+          'No compressor or gate on the kick in the session; the desk dynamics are typical reggae starting points.'
         ],
         console: { hpf: { freq: 30, slope: 24 }, bands: [p(60, 3, 1.4, 'thump'), p(105, -12, 4, 'boom just above the thump'), p(250, -15, 0.6, 'wide scoop 120–500 Hz'), p(3200, 3, 1.2, 'beater click')] },
+        desk: [
+          { label: 'Gate', text: 'Range 10–20 dB, attack 0.5 ms, hold 40–80 ms, release 100–200 ms. Shortens the tail so it does not smear into the bass.', typical: true },
+          { label: 'Comp', text: 'Ratio 4:1, attack 20–30 ms, release 80–120 ms, 3–5 dB reduction. The slow attack keeps the beater; at 65–85 BPM it recovers well before the next hit.', typical: true }
+        ],
         live: [
           'The studio scoop goes down to −50 dB; a desk stops at −15. This is the same shape, shallower. Bring the fader up to make up the level.',
           'A real kick mic picks up the rest of the kit, so sweep the 105 Hz notch to wherever your drum booms.',
@@ -80,8 +87,10 @@ export const referenceMixes: RefMix[] = [
         ],
         console: { hpf: { freq: 150, slope: 24 }, bands: [p(220, 6, 1.2, 'body'), p(550, 8, 1.5, 'the ring / tonk'), p(1500, -4, 1, 'scoop'), hs(7000, 8, 'crack and sizzle')] },
         dynamics: [
-          'Session: transient shaper, attack +24.',
-          'Live substitute: compressor with slow attack 15–25 ms, release 60–100 ms, 3–4:1, 2–4 dB reduction. The slow attack lets the hit through.'
+          'Session: transient shaper, attack +24.'
+        ],
+        desk: [
+          { label: 'Comp', text: 'Slow attack 15–25 ms, release 60–100 ms, 3–4:1, 2–4 dB reduction. The slow attack lets the hit through.' }
         ],
         live: [
           'Boosting the ring at 550 Hz is what makes it sound like a timbale. Most live guides cut there; this session leans into it.',
@@ -98,8 +107,10 @@ export const referenceMixes: RefMix[] = [
         ],
         console: { hpf: { freq: 150, slope: 24 }, bands: [p(250, 4, 1, 'body'), p(750, -8, 1.2, 'ring; the studio cut is dynamic'), p(7500, -2, 0.8), hs(12000, 3, 'wire sizzle')] },
         dynamics: [
-          'Session: sustain +77 brings the snare wires up after each hit.',
-          'Live substitute: compressor with fast attack (1–5 ms), 4:1, 4–6 dB reduction, then raise the fader to bring the wires up.'
+          'Session: sustain +77 brings the snare wires up after each hit.'
+        ],
+        desk: [
+          { label: 'Comp', text: 'Fast attack 1–5 ms, 4:1, 4–6 dB reduction, then raise the fader to bring the wires up.' }
         ],
         live: [
           'Flip polarity on the bottom mic. The sampled kit is already lined up, so the session does not show it, but a live top and bottom mic cancel without it.',
@@ -108,10 +119,17 @@ export const referenceMixes: RefMix[] = [
       },
       {
         id: 'cross-stick', name: 'Cross-stick', tape: 'X-STICK', sourceId: 'snare', fader: -20.5,
-        studio: ['Its own sample output with no plugins, about 5 dB under the snare top.'],
+        studio: ['Its own sample output with no plugins, about 5 dB under the snare top. The desk settings are typical starting points for a dedicated rim mic, not from the session.'],
+        console: { hpf: { freq: 200, slope: 24 }, bands: [p(350, -3, 1.5, 'boxy snare body; the top mic has that'), p(800, 2, 1.5, 'woody knock'), p(3000, 3, 1.2, 'click'), hs(8000, -3, 'hi-hat bleed')] },
+        desk: [
+          { label: 'Gate', text: 'Range 10–15 dB (not fully closed), attack 0.5 ms, hold 30–50 ms, release 80–150 ms. Opens on the click, pulls the mic down between hits.', typical: true },
+          { label: 'Comp', text: 'Ratio 3:1, attack 5–10 ms, release 50–80 ms, 2–3 dB reduction. Keeps every click on the drop at the same level.', typical: true }
+        ],
         live: [
-          'Live there is usually no separate cross-stick mic. Aim the snare top mic so the rim click comes through as well as the open hit.',
-          'If the drummer plays mostly cross-stick on the drop, a dedicated mic near the rim is worth a channel.'
+          'Aim the mic at the spot where the stick hits the rim, angled away from the hi-hat.',
+          'Check polarity against the snare top: flip it if the snare gets thinner when both are up.',
+          'Keep it about 5 dB under the snare top and blend it in until the click on the drop is clear.',
+          'For songs with no cross-stick, pull it down or mute it to cut the hi-hat bleed.'
         ]
       },
       {
@@ -122,6 +140,9 @@ export const referenceMixes: RefMix[] = [
           'High shelf about +4 dB above 7 kHz; output +5 dB.'
         ],
         console: { hpf: { freq: 200, slope: 12 }, bands: [ls(700, -5, 'gentle low-mid roll-off'), p(4800, -3, 5, 'harsh hits; dynamic in the studio'), hs(7000, 4, 'air')] },
+        desk: [
+          { label: 'Comp', text: 'Ratio 2:1, attack 5–10 ms, release 50–100 ms, 1–3 dB reduction. Often not needed; use it only to even out a player who swings between soft and loud.', typical: true }
+        ],
         live: [
           'Brighter than most live advice, but the studio keeps it in check with dynamic cuts. Most desks cannot do that on a channel, so keep the 4.8 kHz cut in and the shelf modest.',
           'Do not gate the hat.'
@@ -135,17 +156,10 @@ export const referenceMixes: RefMix[] = [
           '+14 dB wide at ~6.6 kHz. Net: about −36 dB at 480 Hz, −29 dB at 1.2 kHz, +12 dB at 6.6 kHz.'
         ],
         console: { hpf: { freq: 90, slope: 24 }, bands: [p(180, 3, 1.5, 'body'), p(480, -15, 2, 'box'), p(1200, -12, 3, 'ring'), p(6500, 8, 1.2, 'stick attack')] },
-        live: ['Tom mics hear the cymbals. +8 dB at 6.5 kHz lifts them too, so back it off if the cymbals get louder when you open the toms.']
-      },
-      {
-        id: 'tom-mid', name: 'Tom mid', tape: 'TOM 2', sourceId: 'toms', fader: -17.1,
-        studio: [
-          'Pro-Q 3 "Tom Medium": HPF ~86 Hz, +2.7 dB at ~160 Hz.',
-          'Cuts of −5 to −8 dB at ~385 Hz, ~550 Hz, ~800 Hz and ~1.4 kHz, adding up to about −15 dB at 450 Hz and −10 dB at 1.2 kHz.',
-          '+7 dB wide at ~7.7 kHz.'
+        desk: [
+          { label: 'Comp', text: 'Ratio 4:1, attack 10–20 ms, release 100–200 ms, 3–6 dB reduction. Evens out fills while keeping the stick attack.', typical: true }
         ],
-        console: { hpf: { freq: 85, slope: 24 }, bands: [p(150, 2, 1.5, 'body'), p(500, -12, 0.9, 'wide box cut 380–800 Hz'), p(1300, -8, 2, 'ring'), p(7500, 7, 1, 'attack')] },
-        live: ['Same bleed warning as the high tom.']
+        live: ['Tom mics hear the cymbals. +8 dB at 6.5 kHz lifts them too, so back it off if the cymbals get louder when you open the toms.']
       },
       {
         id: 'tom-low', name: 'Tom low', tape: 'TOM 3', sourceId: 'toms', fader: -16.1,
@@ -155,12 +169,18 @@ export const referenceMixes: RefMix[] = [
           'Exact on screen: +7.3 dB at 4967 Hz, Q 5.8, plus about +4 dB wide at 5.2 kHz (net +11 dB at 5 kHz).'
         ],
         console: { hpf: { freq: 70, slope: 24 }, bands: [p(150, 3, 1.5, 'body'), p(550, -12, 0.8, 'wide box cut 250 Hz–1 kHz'), p(1000, -5, 2, 'ring'), p(5000, 10, 2, 'attack')] },
+        desk: [
+          { label: 'Comp', text: 'Ratio 4:1, attack 10–20 ms, release 150–250 ms, 3–6 dB reduction. A longer release suits the longer floor tom decay.', typical: true }
+        ],
         live: ['The floor tom sits about 1 dB above the rack toms in the session.']
       },
       {
         id: 'timbale', name: 'Timbale', tape: 'TIMB', sourceId: 'percussion', fader: -14.1,
         studio: ['Pro-Q 3 "Timbale": the same EQ as the snare top (HPF ~150 Hz, +6.5 dB at 200 Hz, +9.5 dB at 550 Hz, −4 dB at 1–2 kHz, high shelf about +10 dB at 7 kHz). No other plugins. Loudest fader in the session.'],
         console: { hpf: { freq: 150, slope: 24 }, bands: [p(200, 6, 1.2, 'body'), p(550, 9, 1.5, 'ring'), p(1500, -4, 1, 'scoop'), hs(7000, 8, 'crack')] },
+        desk: [
+          { label: 'Comp', text: 'Ratio 4:1, attack 10–20 ms, release 60–100 ms, 3–4 dB reduction. Catches loud fills so they cut through without jumping out.', typical: true }
+        ],
         live: ['Timbale fills are short and loud. Watch the level; a +9 dB ring boost can feed back on a loud stage.']
       },
       {
@@ -171,6 +191,9 @@ export const referenceMixes: RefMix[] = [
           'The right overhead was not shown; it is assumed to match.'
         ],
         console: { hpf: { freq: 400, slope: 12 }, bands: [ls(1200, -15, 'everything under ~1 kHz down'), p(2900, -8, 4, 'narrow harsh spot'), p(6500, -5, 2)] },
+        desk: [
+          { label: 'Comp', text: 'Ratio 2:1, attack 20–30 ms, release 100–200 ms, 1–3 dB reduction, or none. Keep it light so cymbals do not pump.', typical: true }
+        ],
         live: [
           'Cymbals only: this works when every drum has its own mic. If the overheads are your main kit sound, use a much lower HPF.',
           'Lowest faders in the session, about 5 dB under the snare top.'
@@ -185,8 +208,10 @@ export const referenceMixes: RefMix[] = [
         ],
         console: { bands: [ls(60, 3, 'Pultec boost'), p(200, -2, 1, 'Pultec dip above the boost'), hs(10000, 3, 'air')] },
         dynamics: [
-          'Session: L1 limiter, threshold −17.7 dB, ceiling −0.1 dB.',
-          'Live substitute: light bus compression, 2:1, 2–3 dB reduction, attack 20–30 ms. Do not add 17 dB of make-up on a live bus.'
+          'Session: L1 limiter, threshold −17.7 dB, ceiling −0.1 dB.'
+        ],
+        desk: [
+          { label: 'Comp', text: 'Light: 2:1, 2–3 dB reduction, attack 20–30 ms. Do not add 17 dB of make-up on a live bus.' }
         ],
         live: ['Pultec curves are broad and musical; a digital shelf and bell only get close. Set them by ear.']
       }
@@ -214,6 +239,6 @@ export function channelAsText(mix: RefMix, c: RefChannel): string {
     const d = describeConsoleBand(b);
     lines.push(`Band ${i + 1}: ${d.type} ${d.freq} ${d.gain}${d.q ? ` Q ${d.q}` : ''}${b.note ? ` (${b.note})` : ''}`);
   });
-  c.dynamics?.filter((d) => d.startsWith('Live')).forEach((d) => lines.push(d));
+  c.desk?.forEach((d) => lines.push(`${d.label}: ${d.text}`));
   return lines.join('\n');
 }

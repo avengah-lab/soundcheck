@@ -27,7 +27,6 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
       toast('Copy not available here');
     }
   };
-  const liveDyn = c.dynamics?.find((d) => d.startsWith('Live'))?.replace(/^Live substitute:\s*/, '');
   return (
     <section id={`panel-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`} className="ref-panel">
       <header className="ref-channel-head">
@@ -55,19 +54,21 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
               })}
             </tbody>
           </table>
-          {liveDyn && <p className="ref-dyn"><span className="ref-dyn-label">Comp</span>{liveDyn}</p>}
+          {c.desk?.map((d) => (
+            <p key={d.label} className="ref-dyn"><span className="ref-dyn-label">{d.label}</span>{d.text}{d.typical && <span className="ref-typical"> Typical reggae start, not from the session.</span>}</p>
+          ))}
           <EqChart example={{ kind: 'response', bands, caption: '' }} title={`${c.name} console EQ curve`} />
         </>
       ) : (
-        <p className="ref-dyn">No EQ in the session. {c.live[0]}</p>
+        <p className="ref-dyn">No EQ here.</p>
       )}
 
       <div className="ref-actions">
         {c.console && <button type="button" className="btn secondary" onClick={copy}>Copy settings</button>}
       </div>
 
-      <Fold title="Live notes" items={c.console ? c.live : c.live.slice(1)} />
-      <Fold title="In the studio session" items={[...c.studio, ...(c.dynamics?.filter((d) => !d.startsWith('Live')) ?? [])]} />
+      <Fold title="Live notes" items={c.live} />
+      <Fold title="In the studio session" items={[...c.studio, ...(c.dynamics ?? [])]} />
       {c.sourceId && <p className="mt small"><Link to={`/source/${c.sourceId}`}>All {sourceById.get(c.sourceId)?.name.toLowerCase()} guides ›</Link></p>}
     </section>
   );

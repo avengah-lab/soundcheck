@@ -325,3 +325,4 @@ details.disclosure > div { padding-bottom: 14px; }
 .ref-tabs .chip.active { border-color: var(--ref-value); color: var(--ref-value); background: var(--panel2); }
 .ref-about { margin-top: 28px; }
 .ref-scope { --accent: var(--ref-value); --coral: var(--ref-value); --setting-value: var(--ref-value); --chip-active-line: var(--ref-value); --accent-soft: var(--ref-soft); --chip-active-bg: var(--ref-soft); }
+.ref-typical { color: var(--dim); font-size: 0.8125rem; }

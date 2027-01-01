@@ -32,6 +32,16 @@ describe('reference mixes', () => {
     const t = channelAsText(m, kick);
     expect(t).toContain('HPF 30 Hz, 24 dB/oct');
     expect(t).toContain('Band 4: Bell 3.2 kHz +3 dB Q 1.2');
+    expect(t).toContain('Comp: Ratio 4:1');
+    expect(t).toContain('Gate: Range 10–20 dB');
+  });
+  it('every drum channel has desk compression', () => {
+    for (const c of referenceMixes[0].channels) expect(c.desk?.some((d) => d.label === 'Comp'), c.id).toBe(true);
+  });
+  it('has cross-stick desk settings and no mid tom', () => {
+    const m = referenceMixes[0];
+    expect(m.channels.find((c) => c.id === 'cross-stick')?.console?.hpf?.freq).toBe(200);
+    expect(m.channels.some((c) => c.id === 'tom-mid')).toBe(false);
   });
   it('links drum sources to their reference channels', () => {
     expect(referenceChannelsForSource('snare').map((r) => r.channel.id)).toEqual(['snare-top', 'snare-bottom', 'cross-stick']);
