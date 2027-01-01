@@ -12,6 +12,7 @@ export const navGroups: { label: string; items: { to: string; icon: string; labe
   ] },
   { label: 'REFERENCE', items: [
     { to: '/library', icon: '▤', label: 'Cheat sheets' },
+    { to: '/reference', icon: '≡', label: 'Reference mixes' },
     { to: '/tools', icon: '≋', label: 'Audio tools' },
     { to: '/saved', icon: '☆', label: 'Saved cards' }
   ] },
@@ -29,7 +30,7 @@ const mobileItems = [
   { to: '/saved', icon: '☆', label: 'Saved' },
   { to: '/more', icon: '⋯', label: 'More' }
 ];
-const moreRoutes = ['/more', '/install', '/troubleshoot', '/festival', '/tools', '/artists', '/glossary', '/packs', '/settings', '/coverage'];
+const moreRoutes = ['/more', '/install', '/reference', '/troubleshoot', '/festival', '/tools', '/artists', '/glossary', '/packs', '/settings', '/coverage'];
 
 function useOnline() {
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);

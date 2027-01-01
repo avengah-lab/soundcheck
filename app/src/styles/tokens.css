@@ -33,6 +33,7 @@
   --plot-label: #a39b90;
   --setting-label: #a39b90;
   --setting-value: #f2a33a;
+  --ref-value: #6fdc8c;
   --type-label: #c9c1b5;
   /* surfaces that used to be hard-coded */
   --field-bg: #1a1815;
@@ -90,6 +91,7 @@
   --plot-label: #34312c;
   --setting-label: #34312c;
   --setting-value: #8a4b00;
+  --ref-value: #146c2e;
   --type-label: #34312c;
   --field-bg: #ffffff;
   --btn2-bg: #e9e8e5;

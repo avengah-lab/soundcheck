@@ -204,3 +204,19 @@ test.describe('install help', () => {
     await expect(page.getByRole('region', { name: 'Add SoundCheck to your home screen' })).toBeVisible();
   });
 });
+
+test('reference mix: MRD drums', async ({ page }) => {
+  await page.goto('/source/snare');
+  await page.getByRole('link', { name: /MRD drums: Snare top/ }).click();
+  await expect(page).toHaveURL(/\/reference\/mrd-drums#snare-top$/);
+  await expect(page.getByRole('heading', { name: 'Snare top', level: 2 })).toBeInViewport();
+  const snare = page.locator('#snare-top');
+  await expect(snare.getByRole('row', { name: /HPF/ })).toContainText('150 Hz');
+  await expect(snare.getByRole('row', { name: /^2 / })).toContainText('+8 dB');
+  await page.goto('/more');
+  await page.locator('#content').getByRole('link', { name: 'Reference mixes' }).click();
+  await page.getByRole('link', { name: /MRD reggae drum mix/ }).click();
+  await expect(page.getByRole('heading', { name: 'How it compares' })).toBeVisible();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(width).toBeLessThanOrEqual(0);
+});

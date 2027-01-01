@@ -45,6 +45,11 @@ export function MixHome() {
           {recent.map((c) => <CardLink key={c!.id} id={c!.id} className="chip">↺ {c!.title}</CardLink>)}
         </div>
       )}
+      <Link className="ref-shortcut" to="/reference/mrd-drums">
+        <span className="source-icon" aria-hidden="true">MRD</span>
+        <span className="grow"><strong>MRD reggae drum settings</strong><span className="muted small" style={{ display: 'block' }}>Desk EQ for every drum channel</span></span>
+        <span className="right" aria-hidden="true">›</span>
+      </Link>
       <div className="view-switch mt" role="group" aria-label="Browse reference">
         <button type="button" aria-pressed={view === 'sources'} onClick={() => setView('sources')}>By source</button>
         <button type="button" aria-pressed={view === 'processing'} onClick={() => setView('processing')}>By processing</button>

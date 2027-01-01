@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom';
 import { InstallPage } from './pages/InstallPage';
+import { ReferencePage } from './pages/ReferencePage';
 import { Layout } from './components/Layout';
 import { CardDetailModal } from './components/CardDetail';
 import { ToastProvider } from './components/ui';
@@ -57,6 +58,8 @@ export function App() {
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/more" element={<MorePage />} />
           <Route path="/install" element={<InstallPage />} />
+          <Route path="/reference" element={<ReferencePage />} />
+          <Route path="/reference/:mixId" element={<ReferencePage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/coverage" element={<CoveragePage />} />
           {/* Deep link straight to a card: show it over the Mix home. */}

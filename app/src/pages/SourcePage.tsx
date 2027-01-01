@@ -4,6 +4,7 @@ import { sourceById } from '../data/sources';
 import { CardTile } from '../components/CardTile';
 import { CardLink, PageHead } from '../components/ui';
 import { GAIN_TARGET, gainBySource, gainNeedLabel } from '../data/gainTargets';
+import { referenceChannelsForSource } from '../data/referenceMixes';
 
 export function SourcePage() {
   const { sourceId = '' } = useParams();
@@ -16,6 +17,7 @@ export function SourcePage() {
   const active = filters.includes(params.get('filter') ?? '') ? params.get('filter')! : 'All';
   const shown = list.filter((c) => active === 'All' || filterLabel(c.processorType) === active);
   const gain = gainBySource[source.id];
+  const refs = referenceChannelsForSource(source.id);
   const rare = source.rarelyNeeded.filter((r) => active === 'All' || filterLabel(r.processor) === active);
 
   return (
@@ -34,6 +36,17 @@ export function SourcePage() {
           <p className="small">{gain.note}</p>
           <p className="muted small">The meter target is the same for every channel; the preamp gain to reach it differs by mic, player and console, so no fixed gain number is given. {GAIN_TARGET.note} <CardLink id="gain-headroom">Gain staging guide</CardLink></p>
         </details>
+      )}
+      {refs.length > 0 && (
+        <div className="ref-links">
+          {refs.map(({ mix, channel }) => (
+            <Link key={mix.id + channel.id} className="item" to={`/reference/${mix.id}#${channel.id}`}>
+              <span className="source-icon" aria-hidden="true">{channel.tape}</span>
+              <span className="grow"><strong>{mix.shortTitle}: {channel.name}</strong><span className="muted small" style={{ display: 'block' }}>Desk settings from a reference mix</span></span>
+              <span className="right">›</span>
+            </Link>
+          ))}
+        </div>
       )}
       <div className="chips source-tabs" role="group" aria-label="Filter by processing">
         {filters.map((f) => (
