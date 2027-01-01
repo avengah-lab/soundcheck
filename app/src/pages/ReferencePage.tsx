@@ -87,14 +87,14 @@ export function ReferencePage() {
 
   if (!mixId) {
     return (
-      <>
+      <div className="ref-scope">
         <PageHead title="Reference mixes" desc="Settings from real sessions, converted for a live desk." />
         <div className="list mt">
           {referenceMixes.map((m) => (
             <Link key={m.id} to={`/reference/${m.id}`} className="item"><span className="grow"><strong>{m.title}</strong><span className="muted small" style={{ display: 'block' }}>{m.summary}</span></span><span className="right">›</span></Link>
           ))}
         </div>
-      </>
+      </div>
     );
   }
   if (!mix) return <div className="empty">Unknown reference mix. <Link to="/reference">All reference mixes</Link></div>;
@@ -102,7 +102,7 @@ export function ReferencePage() {
   const active = mix.channels.find((c) => c.id === params.get('ch')) ?? mix.channels[0];
 
   return (
-    <>
+    <div className="ref-scope">
       <Link className="source-back" to="/reference">‹ Reference mixes</Link>
       <PageHead title={mix.title} />
       <div className="chips source-tabs ref-tabs" role="tablist" aria-label="Drum channel">
@@ -127,6 +127,6 @@ export function ReferencePage() {
           <p className="muted small">Desk values are SoundCheck's translation for a console with an HPF, four bands, ±15 dB and Q 0.3–10. Fader levels are relative to the snare top. Set final values by ear.</p>
         </div>
       </details>
-    </>
+    </div>
   );
 }

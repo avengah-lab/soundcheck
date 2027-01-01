@@ -324,3 +324,4 @@ details.disclosure > div { padding-bottom: 14px; }
 .ref-dyn-label { display: inline-block; margin-right: 8px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); vertical-align: 1px; }
 .ref-tabs .chip.active { border-color: var(--ref-value); color: var(--ref-value); background: var(--panel2); }
 .ref-about { margin-top: 28px; }
+.ref-scope { --accent: var(--ref-value); --coral: var(--ref-value); --setting-value: var(--ref-value); --chip-active-line: var(--ref-value); --accent-soft: var(--ref-soft); --chip-active-bg: var(--ref-soft); }
