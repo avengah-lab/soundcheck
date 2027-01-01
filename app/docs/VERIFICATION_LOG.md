@@ -39,6 +39,11 @@ These are mixing-practice references, not manufacturer documents. They were read
 |---|---|---|
 | tf-reggae-foh: Ticket Fairy, "FOH Sound for Reggae Festivals" (2025, updated 2026) | Kick 50–80 Hz and bass 80–120 Hz; HPF 80–100 Hz (horns ~150 Hz); skank 2–3 kHz, organ 300 Hz–1 kHz; vocal 3:1 "slowish attack" | Live-specific blog. Unnamed author; some unsourced anecdotes |
 | wailers-foh-cowlin: The Wailers FOH interview (2023) | FX layout: 4 reverbs and 4 delays (tap vocal delay, slapback, dub "grab" delay, snare dubs) | Primary source from a working reggae FOH engineer. No numbers |
+| tf-reggae-foh (re-read 2027-01-01) | Hi-hat HPF 200–300 Hz, small cut 4–8 kHz if shrill, mic aimed off the cymbal edge; overheads minimal and low by default, tight-pattern mics, notch 8 kHz+ for hiss | As above |
+| wailers-foh-cowlin (re-read 2027-01-01) | Snare mic placed to balance the open hit and cross-stick; static snare reverb plus a separate dub reverb and delay | As above |
+| telerama-dub-drums: Télérama Dub Festival blog (undated) | High, dry snare tuning; long reverbs on snare and toms for dub | General guide, no numbers |
+| audiolover-reggae-snare: AudioLover (2024) | High tuning, rimshot and cross-stick; snare high-mid boost around 3–4 kHz | Generic blog; one number |
+| rm-1992-reggae-roots: Recording Musician, Dec 1992 | Rim shot "chunky and solid" on beat 3; snare fat and dry or bright and tinny; hat eighths with accents; timbale used sparingly | Drum-programming article, no frequencies |
 | mm-rnb-vocals: mixingandmastering.ca, "How to Mix R&B Vocals" (2026) | Ratio 2:1–3:1, attack 15–25 ms, 3–4 dB GR; plate 1.8–2.5 s, pre-delay 20–30 ms; ad-lib slap 100–150 ms; harmonies 4–6 dB under the lead | Studio-oriented blog, adapted for live use |
 
 Delay times for 65–85 BPM are calculated (60000 ÷ BPM) and unit-tested. No standards body publishes "best" genre settings, so these values stay starting points, and the cards stay "draft" until an engineer reviews them.

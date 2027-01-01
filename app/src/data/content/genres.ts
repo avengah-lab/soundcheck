@@ -44,6 +44,85 @@ export const genreCards = [
     sourceRefs: ['tf-reggae-foh']
   }),
   card({
+    id: 'reggae-snare',
+    title: 'Reggae snare: rim click & timbale crack',
+    shortDescription: 'High-tuned, dry snare where the cross-stick on the drop matters as much as the open hit.',
+    sourceIds: ['snare'],
+    processorType: 'eq',
+    tags: ['reggae', 'one drop', 'snare', 'rim shot', 'rimshot', 'cross-stick', 'rim click', 'timbale', 'dub', 'snare dub', 'roots'],
+    summaryParameters: [p('HPF', '70–100 Hz', 'Same as any snare'), p('Crack', '3–4 kHz', 'Small boost only'), p('Body boost', 'Usually none', 'Drum is tuned high'), p('FX', 'Own reverb & delay', 'For dub throws')],
+    eqExample: {
+      kind: 'regions',
+      regions: [
+        { fromHz: 400, toHz: 900, label: 'Ring', effect: 'boxy' },
+        { fromHz: 3000, toHz: 4000, label: 'Crack / rim click', effect: 'attack' }
+      ],
+      caption: 'Illustrative regions only. A high-tuned reggae snare has little low body to add; tuning and the rim click decide the tone.'
+    },
+    listenFor: [
+      'The cross-stick on the drop getting lost while the open hits sound fine (or the reverse).',
+      'A hard, tinny ring from the high tuning that sits on top of the vocal.',
+      'Hi-hat getting harsher every time you add snare top end.'
+    ],
+    startingSteps: [
+      'Expect a high-tuned snare, often with the snares loose or off so it sounds closer to a timbale. Do not EQ it back into a rock snare.',
+      'Place the mic so the open hit and the cross-stick both come through; move the mic before reaching for EQ. Ask the drummer to play both.',
+      'High-pass around 70–100 Hz as usual. Skip the 150–250 Hz body boost unless the drum really sounds thin.',
+      'If it needs more snap, a small boost around 3–4 kHz. Check the hat in the snare mic each time.',
+      'Cut ring narrowly only if one tone rings on after every hit.',
+      'Put snare reverb and delay on their own sends (a static reverb plus a separate one for dub throws) so you can ride them without touching the channel.'
+    ],
+    adjustmentBranches: [
+      br('Cross-stick disappears on the drop', 'Move or angle the mic toward the rim side first; a touch of 3–4 kHz second.'),
+      br('Snare sounds like a rock backbeat', 'Pull back low-mid boosts and heavy compression; keep it dry and short.'),
+      br('Dub throw smears the groove', 'Shorten delay feedback or time the throw to the tempo (see the dub delay card).')
+    ],
+    safetyNotes: ['Snare dub throws with high feedback can run away and get very loud. Keep a hand on the return.'],
+    applicableGenres: ['Reggae'],
+    consoleTaskId: 'hpf-eq',
+    relatedCardIds: ['snare-eq', 'reggae-dub-delay', 'reggae-hats-overheads'],
+    sourceRefs: ['wailers-foh-cowlin', 'telerama-dub-drums', 'audiolover-reggae-snare', 'rm-1992-reggae-roots']
+  }),
+  card({
+    id: 'reggae-hats-overheads',
+    title: 'Reggae hi-hat & overheads',
+    shortDescription: 'Clear off-beat hat licks, cymbals kept back, overheads used lightly.',
+    sourceIds: ['hihat', 'overheads'],
+    processorType: 'eq',
+    tags: ['reggae', 'hi-hat', 'hats', 'overheads', 'cymbals', 'ride', 'harsh', 'shrill', 'bleed', 'wash'],
+    summaryParameters: [p('Hat HPF', '200–300 Hz', 'Removes snare thump'), p('Shrill hat', '4–8 kHz', 'Small cut'), p('Overheads', 'Low by default', 'Up for cymbal features'), p('Gate hat', 'No', 'It plays throughout')],
+    eqExample: {
+      kind: 'response',
+      bands: [
+        { type: 'hpf', freq: 250, slope: 18 },
+        { type: 'peak', freq: 6000, gain: -2, q: 1.2 }
+      ],
+      caption: 'Illustrative hi-hat example only. Overheads follow the same idea with the HPF set by their role.'
+    },
+    listenFor: [
+      'Hat licks and off-beats that are hard to hear against the skank guitar.',
+      'A shrill, splashy hat or cymbal wash covering the vocal.',
+      'Kick and snare thump coming through the overheads and clouding the low end.'
+    ],
+    startingSteps: [
+      'Spot-mic the hat (and ride if used). Aim the hat mic off the edge of the cymbal, not straight down at the bell, to soften the attack.',
+      'High-pass the hat around 200–300 Hz. If it is shrill, a small cut somewhere in 4–8 kHz.',
+      'Do not gate the hat: it plays all the way through and the gate would chop the groove.',
+      'Treat the overheads as cymbals only: high-pass high, keep the faders low, and bring them up only when the drummer features cymbals.',
+      'On a loud stage one overhead, or none, may be enough. Tight-pattern mics pick up less of the band.'
+    ],
+    adjustmentBranches: [
+      br('Hat lost in the mix', 'Raise the hat fader a little before boosting top end; a boost also lifts snare bleed.'),
+      br('Cymbals harsh or splashy', 'Pull the overheads down first, then cut 4–8 kHz; the acoustic cymbals may already be loud enough.'),
+      br('Persistent hiss or ring in the overheads', 'A narrow notch around 8 kHz or above.')
+    ],
+    safetyNotes: ['In small rooms the hats and cymbals are loud acoustically; they may need little or no reinforcement.'],
+    applicableGenres: ['Reggae'],
+    consoleTaskId: 'hpf-eq',
+    relatedCardIds: ['hihat-eq', 'overheads-eq', 'reggae-snare'],
+    sourceRefs: ['tf-reggae-foh', 'rm-1992-reggae-roots']
+  }),
+  card({
     id: 'reggae-skank-bubble',
     title: 'Skank guitar & bubble organ',
     shortDescription: 'Keep the offbeat chop and organ bubble separate and percussive.',

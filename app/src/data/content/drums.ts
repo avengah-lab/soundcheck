@@ -91,7 +91,7 @@ export const drumCards = [
     adjustmentBranches: [br('Snare is harsh', 'Reduce high boost; hi-hat bleed may be the real problem.'), br('Snare thin', 'Lower HPF, add body in 150–250 Hz.')],
     safetyNotes: ['Top-end boosts on the snare mic also boost hi-hat bleed.'],
     consoleTaskId: 'hpf-eq',
-    relatedCardIds: ['snare-comp', 'snare-gate', 'drum-reverb']
+    relatedCardIds: ['snare-comp', 'snare-gate', 'drum-reverb', 'reggae-snare']
   }),
   card({
     id: 'snare-comp',
@@ -182,7 +182,8 @@ export const drumCards = [
     startingSteps: ['Use a high HPF.', 'Bring it up only until hat definition appears in the mix.', 'Cut harshness rather than boost.'],
     adjustmentBranches: [br('Hat too loud in small rooms', 'Mute or pull down the hat mic; acoustic level may be enough.')],
     safetyNotes: ['Hi-hats are loud acoustically; in small rooms they may need no reinforcement.'],
-    consoleTaskId: 'hpf-eq'
+    consoleTaskId: 'hpf-eq',
+    relatedCardIds: ['reggae-hats-overheads']
   }),
   card({
     id: 'overheads-eq',
@@ -204,7 +205,8 @@ export const drumCards = [
     startingSteps: ['Decide: are overheads cymbals-only, or the main kit picture?', 'Set HPF accordingly.', 'Cut harshness, then balance level against the close mics.'],
     adjustmentBranches: [br('Kit sounds smaller when overheads HPF is high', 'Lower HPF; check phase/polarity with kick and snare.')],
     safetyNotes: ['In small rooms cymbals are already loud; overheads may only need a touch.'],
-    consoleTaskId: 'hpf-eq'
+    consoleTaskId: 'hpf-eq',
+    relatedCardIds: ['reggae-hats-overheads']
   }),
   card({
     id: 'drum-bus-comp',
