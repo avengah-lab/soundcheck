@@ -37,8 +37,9 @@ export function SourcePage() {
       {gain && (
         <details className="gain-box">
           <summary><span className="gain-label">Input Gain</span><strong>{GAIN_TARGET.peak}</strong><span className="gain-need">{gainNeedLabel[gain.need]}</span></summary>
+          <p className="small gain-tip">{GAIN_TARGET.tip}</p>
           <p className="small">{gain.note}</p>
-          <p className="muted small">The meter target is the same for every channel; the preamp gain to reach it differs by mic, player and console, so no fixed gain number is given. {GAIN_TARGET.note} <CardLink id="gain-headroom">Gain staging guide</CardLink></p>
+          <p className="muted small">{GAIN_TARGET.note} The gain knob position to get there differs by mic, player and desk. <CardLink id="gain-headroom">Gain staging guide</CardLink></p>
         </details>
       )}
       {refs.length > 0 && (

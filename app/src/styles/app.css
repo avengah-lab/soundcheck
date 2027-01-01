@@ -375,3 +375,4 @@ details.disclosure > div { padding-bottom: 14px; }
 .term dt { font-weight: 750; }
 .term dd { margin: 3px 0 0; }
 .term-labels { color: var(--setting-value); font-weight: 650; font-size: 0.9375rem; }
+.gain-tip { font-weight: 650; }

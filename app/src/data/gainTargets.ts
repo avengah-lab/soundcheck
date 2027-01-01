@@ -2,7 +2,11 @@
  * Input gain guidance per source. The meter target is the same for every channel;
  * the preamp gain needed to reach it is not, so we describe the typical need instead of a fake dB number.
  */
-export const GAIN_TARGET = { peak: '−18 to −12 dBFS', note: 'Peaks of the loudest real playing. Leave headroom for the show getting louder.' };
+export const GAIN_TARGET = {
+  peak: 'Average ≈ −18 dBFS',
+  tip: 'For every instrument, aim for the meter to average around the orange area. On many desks that is about −18 dBFS.',
+  note: 'Peaks will then land around −12. If a channel hits −6 or higher once the show gets loud, turn the gain down a little.'
+};
 
 export type GainNeed = 'low' | 'medium' | 'high' | 'varies';
 export const gainNeedLabel: Record<GainNeed, string> = { low: 'Usually little gain', medium: 'Moderate gain', high: 'Usually more gain', varies: 'Varies widely' };
