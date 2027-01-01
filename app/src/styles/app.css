@@ -326,3 +326,6 @@ details.disclosure > div { padding-bottom: 14px; }
 .ref-about { margin-top: 28px; }
 .ref-scope { --accent: var(--ref-value); --coral: var(--ref-value); --setting-value: var(--ref-value); --chip-active-line: var(--ref-value); --accent-soft: var(--ref-soft); --chip-active-bg: var(--ref-soft); }
 .ref-typical { color: var(--dim); font-size: 0.8125rem; }
+/* amber label tags: GATE / COMP on reference mixes, INPUT GAIN on source pages */
+.ref-dyn-label { color: var(--amber); border-color: var(--amber); }
+.gain-box .gain-label { display: inline-block; padding: 1px 6px; border: 1px solid var(--amber); border-radius: 4px; color: var(--amber); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; }
