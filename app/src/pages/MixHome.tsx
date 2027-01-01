@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTabSwipe } from '../lib/useTabSwipe';
 import { cards, cardById, cardsForSource, processingTabs, sources } from '../data';
 import { sourceGroups } from '../data/sources';
@@ -12,11 +12,9 @@ import { installSeen, isStandalone, markInstallSeen } from '../lib/install';
 
 export function MixHome() {
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
   const view = params.get('view') === 'processing' ? 'processing' : 'sources';
   const tabId = processingTabs.some((t) => t.id === params.get('tab')) ? params.get('tab')! : 'eq';
   useTabSwipe(view === 'processing' ? processingTabs.map((t) => t.id) : [], tabId, (id) => setParams({ view: 'processing', tab: id }, { replace: true }), '.mix-tabs');
-  const [q, setQ] = useState('');
   const [showInstall, setShowInstall] = useState(() => !isStandalone() && !installSeen());
   const history = useUser((s) => s.history);
   const recent = history.map((h) => cardById.get(h.cardId)).filter(Boolean).slice(0, 6);
@@ -31,11 +29,6 @@ export function MixHome() {
         <Link className="btn secondary desktop-only" to="/artists">My artists</Link>
       </PageHead>
       {showInstall && <InstallPanel compact onClose={() => { markInstallSeen(); setShowInstall(false); }} />}
-      <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); navigate(`/library?q=${encodeURIComponent(q)}`); }}>
-        <span className="icon" aria-hidden="true">⌕</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the sound library" placeholder="Search e.g. muddy vocal, kick, feedback" enterKeyHint="search" />
-        <kbd>Enter</kbd>
-      </form>
       {recent.length > 0 && (
         <div className="recent-row" aria-label="Recently viewed">
           {recent.map((c) => <CardLink key={c!.id} id={c!.id} className="chip">↺ {c!.title}</CardLink>)}

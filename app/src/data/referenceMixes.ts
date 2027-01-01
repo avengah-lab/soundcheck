@@ -36,6 +36,8 @@ export type RefMix = {
   shortTitle: string;
   summary: string;
   session: string[];
+  /** hide the studio-session details in the app (desk settings only) */
+  deskOnly?: boolean;
   channels: RefChannel[];
 };
 
@@ -233,7 +235,8 @@ export const referenceMixes: RefMix[] = [
     id: 'art-vocals',
     title: 'A.R.T Vocal Chains',
     shortTitle: 'A.R.T Vocals',
-    summary: 'Studio vocal chains for the A.R.T singers, converted for a live desk. One tab per singer.',
+    deskOnly: true,
+    summary: 'Desk settings for each A.R.T singer. One tab per singer.',
     session: [
       'Ana: one chain of six plugins in the studio session: Pro-Q 3 → Pro-MB → RCompressor → Pro-C 2 → ValhallaRoom → ValhallaPlate.',
       'Both reverbs are inserts on her channel with a low wet mix (about 7%). Live, they become two effects sends.',
@@ -252,15 +255,13 @@ export const referenceMixes: RefMix[] = [
         ],
         console: { hpf: { freq: 80, slope: 24 }, bands: [p(300, -1, 1, 'slight mud'), p(1800, -1.5, 2.5, 'harshness'), p(2700, -2, 3, 'edge'), hs(8500, 1.5, 'air')] },
         desk: [
-          { label: 'Comp', text: 'One compressor in place of the two: ratio 2:1–3:1, attack 25–30 ms, release 80–150 ms (or auto), soft knee, 4–6 dB of reduction on loud phrases, makeup gain to match.' },
+          { label: 'Comp', text: 'Ratio 2:1–3:1, attack 25–30 ms, release 80–150 ms (or auto), soft knee, 4–6 dB of reduction on loud phrases, makeup gain to match.' },
           { label: 'Room', text: 'Short room reverb: decay 0.7 s, pre-delay 10 ms, high cut about 4 kHz. Keep the send low: it thickens her voice rather than sounding like a space.' },
-          { label: 'Plate', text: 'Vocal plate: 3.9 s in the studio; start at 2.5–3 s live. Pre-delay 20–40 ms, high cut 10–12 kHz, low cut 150–200 Hz on the return. Send about as low as the room.' }
+          { label: 'Plate', text: 'Vocal plate: decay 2.5–3 s, pre-delay 20–40 ms, high cut 10–12 kHz, low cut 150–200 Hz on the return. Send about as low as the room.' }
         ],
         live: [
-          'The studio cuts at 1.8 and 2.7 kHz only happen when she pushes. On the desk they are fixed cuts; if her quiet lines sound dull, halve them. If your desk can insert a dynamic EQ or de-esser, use that at 2.7 kHz instead.',
-          'The studio release (17.6 ms) is very fast. Live, that makes the stage spill in her mic pump, so use 80–150 ms.',
-          'Skip the multiband compressor live; it only moves a couple of dB.',
-          'A 7% wet mix on a studio insert is roughly a send 20 dB under her dry level. Start low and bring it up by ear, because the room adds its own reverb.',
+          'The 1.8 and 2.7 kHz cuts are for when she pushes. If her quiet lines sound dull, halve them. If your desk can insert a dynamic EQ or de-esser, use that at 2.7 kHz instead.',
+          'Start both reverb sends about 20 dB under her dry level and bring them up by ear; the room adds its own reverb.',
           'Keep the reverb sends post-fader, so the reverb follows her fader when she drops back to backing vocals.',
           'The makeup gain and the air shelf both add level to the wedges. Watch for feedback around 2–4 kHz and 8 kHz.'
         ]

@@ -130,8 +130,9 @@ test.describe('core flows', () => {
   });
 
   for (const [q, expected] of [['muddy vocal', 'Lead Vocal Clarity'], ['breathing', 'Loud Breaths & Spill'], ['kick', 'Kick Drum Punch'], ['pre-fader', 'Pre/Post-Fader Sends']]) {
-    test(`search "${q}" from home`, async ({ page }) => {
+    test(`search "${q}" from the menu`, async ({ page, isMobile }) => {
       await page.goto('/');
+      if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
       await page.getByRole('searchbox', { name: 'Search the sound library' }).fill(q);
       await page.keyboard.press('Enter');
       await expect(page.getByRole('article', { name: expected })).toBeVisible();
@@ -266,4 +267,21 @@ test('swipe moves between tabs', async ({ page, isMobile }) => {
   await expect(page.locator('.tool-tabs .chip.active')).toBeVisible();
   await swipe(page, 300, 100, 500, '.panel');
   await expect(page).toHaveURL(/\/tools\/distance/);
+});
+
+test.describe('phone menu', () => {
+  test('menu opens, links straight to a reference mix, and closes', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phone only');
+    await page.goto('/');
+    await expect(page.getByRole('searchbox', { name: 'Search the sound library' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const menu = page.getByRole('dialog', { name: 'Menu' });
+    await expect(menu.getByRole('link', { name: 'Reference Mixes' })).toBeVisible();
+    await menu.getByRole('link', { name: 'A.R.T Vocals' }).click();
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Ana Vocal' })).toBeVisible();
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toHaveCount(0);
+  });
 });

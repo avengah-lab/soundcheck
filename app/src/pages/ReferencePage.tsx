@@ -72,7 +72,7 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
       </div>
 
       <Fold title="Live Notes" items={c.live} />
-      <Fold title="In the Studio Session" items={[...c.studio, ...(c.dynamics ?? [])]} />
+      {!mix.deskOnly && <Fold title="In the Studio Session" items={[...c.studio, ...(c.dynamics ?? [])]} />}
       {c.sourceId && <p className="mt small"><Link to={`/source/${c.sourceId}`}>All {sourceById.get(c.sourceId)?.name.toLowerCase()} guides ›</Link></p>}
     </section>
   );
@@ -129,6 +129,7 @@ export function ReferencePage() {
         ))}
       </div>
       <ChannelPanel key={active.id} mix={mix} c={active} refFader={refFader} />
+      {!mix.deskOnly && (
       <details className="disclosure ref-about">
         <summary>About This Session</summary>
         <div>
@@ -136,6 +137,7 @@ export function ReferencePage() {
           <p className="muted small">Desk values are SoundCheck's translation for a console with an HPF, four bands, ±15 dB and Q 0.3–10. {mix.channels.some((c) => c.fader !== undefined) ? 'Fader levels are relative to the snare top. ' : ''}Set final values by ear.</p>
         </div>
       </details>
+      )}
     </div>
   );
 }

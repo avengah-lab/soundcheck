@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { referenceMixes } from '../data/referenceMixes';
 import { consoleLabel } from '../data/consoles/models';
 import { useUser } from '../lib/storage/userStore';
 
@@ -31,6 +32,40 @@ const mobileItems = [
   { to: '/more', icon: '⋯', label: 'More' }
 ];
 const moreRoutes = ['/more', '/install', '/reference', '/troubleshoot', '/festival', '/tools', '/artists', '/glossary', '/packs', '/settings', '/coverage'];
+
+/** Search box + grouped links, shared by the desktop sidebar and the phone menu. */
+function MenuContent({ isActive, onGo }: { isActive: (to: string) => boolean; onGo?: () => void }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [q, setQ] = useState('');
+  return (
+    <>
+      <form className="search menu-search" role="search" onSubmit={(e) => { e.preventDefault(); navigate(`/library?q=${encodeURIComponent(q)}`); setQ(''); onGo?.(); }}>
+        <span className="icon" aria-hidden="true">⌕</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the sound library" placeholder="Search e.g. muddy vocal, kick" enterKeyHint="search" />
+      </form>
+      <nav aria-label="Sections">
+        {navGroups.map((g) => (
+          <div key={g.label}>
+            <div className="nav-label">{g.label}</div>
+            <div className="nav">
+              {g.items.map((i) => (
+                <div key={i.to}>
+                  <NavLink to={i.to} onClick={onGo} className={() => (isActive(i.to) && !(i.to === '/reference' && location.pathname.startsWith('/reference/')) ? 'active' : '')} aria-current={isActive(i.to) ? 'page' : undefined}>
+                    <span className="nicon" aria-hidden="true">{i.icon}</span>{i.label}
+                  </NavLink>
+                  {i.to === '/reference' && referenceMixes.map((m) => (
+                    <NavLink key={m.id} to={`/reference/${m.id}`} onClick={onGo} className={({ isActive: a }) => `nav-sub${a ? ' active' : ''}`}>{m.shortTitle}</NavLink>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+    </>
+  );
+}
 
 function useOnline() {
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
@@ -85,6 +120,16 @@ export function Layout({ children, pageKey }: { children: ReactNode; pageKey: st
   const persistent = useUser((s) => s.persistent);
   const online = useOnline();
   useScrollRestoration(pageKey);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [menuOpen]);
   const crumb = navGroups.flatMap((g) => g.items).find((i) => (i.to === '/' ? bgPath === '/' || bgPath.startsWith('/source') : bgPath.startsWith(i.to)))?.label ?? 'More';
   const isActive = (to: string) => (to === '/' ? bgPath === '/' || bgPath.startsWith('/source') : to === '/more' ? moreRoutes.some((r) => bgPath.startsWith(r)) : bgPath.startsWith(to));
 
@@ -96,20 +141,7 @@ export function Layout({ children, pageKey }: { children: ReactNode; pageKey: st
           <div className="logo" aria-hidden="true"><b /><b /><b /><b /><b /></div>
           <div className="wordmark">sound<span>check.</span><div className="tiny">LIVE ENGINEER TOOLKIT</div></div>
         </Link>
-        <nav>
-          {navGroups.map((g) => (
-            <div key={g.label}>
-              <div className="nav-label">{g.label}</div>
-              <div className="nav">
-                {g.items.map((i) => (
-                  <NavLink key={i.to} to={i.to} className={() => (isActive(i.to) ? 'active' : '')} aria-current={isActive(i.to) ? 'page' : undefined}>
-                    <span className="nicon" aria-hidden="true">{i.icon}</span>{i.label}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          ))}
-        </nav>
+        <MenuContent isActive={isActive} />
         <div className="sidebottom">
           <div className="avatar" aria-hidden="true">SC</div>
           <div><div className="row-title">My workspace</div><div className="tiny">{persistent ? 'Saved on this device' : 'Not saving — storage unavailable'}</div></div>
@@ -117,6 +149,7 @@ export function Layout({ children, pageKey }: { children: ReactNode; pageKey: st
       </aside>
       <main className="main">
         <header className="topbar">
+          <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={menuOpen} aria-controls="phone-menu" onClick={() => setMenuOpen(true)}><span aria-hidden="true">☰</span> Menu</button>
           <div className="crumb">Workspace / {crumb}</div>
           <div className="top-actions">
             {!online && <span className="pill" role="status"><span className="dot off" />Offline · local reference</span>}
@@ -132,6 +165,17 @@ export function Layout({ children, pageKey }: { children: ReactNode; pageKey: st
           <footer className="app-footer">Reference only. SoundCheck never controls your desk; always check by ear.</footer>
         </div>
       </main>
+      {menuOpen && (
+        <div className="menu-overlay" onClick={() => setMenuOpen(false)}>
+          <div id="phone-menu" className="menu-drawer" role="dialog" aria-modal="true" aria-label="Menu" onClick={(e) => e.stopPropagation()}>
+            <div className="menu-head">
+              <span className="wordmark">sound<span>check.</span></span>
+              <button type="button" className="menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button>
+            </div>
+            <MenuContent isActive={isActive} onGo={() => setMenuOpen(false)} />
+          </div>
+        </div>
+      )}
       <nav className="mobile-nav" aria-label="Main navigation">
         {mobileItems.map((i) => (
           <NavLink key={i.to} to={i.to} className={() => (isActive(i.to) ? 'active' : '')} aria-current={isActive(i.to) ? 'page' : undefined}>
