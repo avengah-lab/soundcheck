@@ -60,11 +60,13 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
           <EqChart example={{ kind: 'response', bands, caption: '' }} title={`${c.name} console EQ curve`} />
         </>
       ) : (
-        <p className="ref-dyn">No EQ here.</p>
+        c.desk?.length ? c.desk.map((d) => (
+          <p key={d.label} className="ref-dyn"><span className="ref-dyn-label">{d.label}</span>{d.text}{d.typical && <span className="ref-typical"> Typical reggae start, not from the session.</span>}</p>
+        )) : <p className="ref-dyn">No EQ here.</p>
       )}
 
       <div className="ref-actions">
-        {c.console && <button type="button" className="btn secondary" onClick={copy}>Copy settings</button>}
+        {(!!c.console || !!c.desk?.length) && <button type="button" className="btn secondary" onClick={copy}>Copy settings</button>}
       </div>
 
       <Fold title="Live notes" items={c.live} />

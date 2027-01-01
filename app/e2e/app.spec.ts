@@ -220,6 +220,8 @@ test('reference mix: MRD drums', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'Tom low' })).toHaveAttribute('aria-selected', 'true');
   await page.goto('/reference/mrd-drums#hihat');
   await expect(page.getByRole('tab', { name: 'Hi-hat' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('tab', { name: 'Vocal bus' }).click();
+  await expect(page.locator('.ref-panel')).toContainText('attack 0.1 ms');
   const width = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(width).toBeLessThanOrEqual(0);
 });

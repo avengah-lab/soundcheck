@@ -214,6 +214,18 @@ export const referenceMixes: RefMix[] = [
           { label: 'Comp', text: 'Light: 2:1, 2–3 dB reduction, attack 20–30 ms. Do not add 17 dB of make-up on a live bus.' }
         ],
         live: ['Pultec curves are broad and musical; a digital shelf and bell only get close. Set them by ear.']
+      },
+      {
+        id: 'vocal-bus', name: 'Vocal bus', tape: 'VOX BUS',
+        studio: ['From the MRD notes: compressor on the vocal bus for glue. Fast attack 0.1, release 0.5, ratio 2:1, aiming for 1–2 dB of gain reduction.'],
+        desk: [
+          { label: 'Comp', text: 'Glue: ratio 2:1, attack 0.1 ms (fastest), release 0.5 s, 1–2 dB of gain reduction.' }
+        ],
+        live: [
+          'Route the lead and backing vocal channels to one bus (or DCA plus a group) and put the compressor there.',
+          'Keep it to 1–2 dB. If the meter sits at 3 dB or more, raise the threshold: more than that starts pumping the band behind the vocals.',
+          'Keep each vocal channel\'s own compressor; this is only a light touch on top.'
+        ]
       }
     ]
   }
