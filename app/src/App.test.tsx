@@ -16,20 +16,20 @@ describe('core phone flow', () => {
   it('Home → Lead vocals → Compression → card detail → close keeps the filter', async () => {
     const user = userEvent.setup();
     renderAt('/');
-    expect(screen.getByRole('heading', { name: 'Mix reference' })).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: /Lead vocals/ }));
-    expect(screen.getByRole('heading', { name: 'Lead vocals' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Mix Reference' })).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /Lead Vocals/ }));
+    expect(screen.getByRole('heading', { name: 'Lead Vocals' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Compression' }));
     expect(screen.getByRole('button', { name: 'Compression' })).toHaveAttribute('aria-pressed', 'true');
     // essential values visible on the card itself (no modal needed)
-    const card = screen.getByRole('article', { name: 'Vocal compression' });
+    const card = screen.getByRole('article', { name: 'Vocal Compression' });
     expect(within(card).getByText('3:1')).toBeInTheDocument();
     expect(within(card).getByText('Attack')).toBeInTheDocument();
     expect(within(card).getByText('Peak GR')).toBeInTheDocument();
-    await user.click(within(card).getByRole('link', { name: 'View guide: Vocal compression' }));
-    const dialog = screen.getByRole('dialog', { name: 'Vocal compression' });
-    expect(within(dialog).getByRole('heading', { name: 'How to adjust' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('heading', { name: 'If it sounds wrong' })).toBeInTheDocument();
+    await user.click(within(card).getByRole('link', { name: 'View guide: Vocal Compression' }));
+    const dialog = screen.getByRole('dialog', { name: 'Vocal Compression' });
+    expect(within(dialog).getByRole('heading', { name: 'How to Adjust' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('heading', { name: 'If It Sounds Wrong' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Compression' })).toHaveAttribute('aria-pressed', 'true');
@@ -38,14 +38,14 @@ describe('core phone flow', () => {
   it('saved toggle appears on the Saved page', async () => {
     const user = userEvent.setup();
     renderAt('/source/kick');
-    await user.click(screen.getByRole('button', { name: 'Save Kick drum punch' }));
+    await user.click(screen.getByRole('button', { name: 'Save Kick Drum Punch' }));
     await user.click(screen.getAllByRole('link', { name: /Saved/ })[0]);
-    expect(screen.getByRole('article', { name: 'Kick drum punch' })).toBeInTheDocument();
+    expect(screen.getByRole('article', { name: 'Kick Drum Punch' })).toBeInTheDocument();
   });
 
   it('EQ chart has a text alternative', () => {
     renderAt('/source/kick');
-    expect(screen.getAllByRole('img', { name: /Kick drum punch — illustrative EQ chart/ }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('img', { name: /Kick Drum Punch — illustrative EQ chart/ }).length).toBeGreaterThan(0);
   });
 
   it('console page: unverified model shows honest general guidance', async () => {
@@ -61,6 +61,6 @@ describe('core phone flow', () => {
 
   it('library search finds pre-fader guidance', async () => {
     renderAt('/library?q=pre-fader');
-    expect(await screen.findByRole('article', { name: 'Pre/post-fader sends' })).toBeInTheDocument();
+    expect(await screen.findByRole('article', { name: 'Pre/Post-Fader Sends' })).toBeInTheDocument();
   });
 });

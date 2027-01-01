@@ -33,7 +33,7 @@ export function CoachPanel({ consoleId, taskId }: { consoleId: string; taskId?: 
 
   return (
     <section className="panel mt" aria-labelledby="coach-h">
-      <h2 id="coach-h">Ask the console coach</h2>
+      <h2 id="coach-h">Ask the Console Coach</h2>
       <p>Offline, rule-based lookup over this app’s reference. It only shows exact button paths from verified guides.</p>
       <form onSubmit={(e) => { e.preventDefault(); if (q.trim().length >= 2) askLocal(); }}>
         <div className="field">

@@ -5,22 +5,22 @@ import { useUser } from '../lib/storage/userStore';
 
 export const navGroups: { label: string; items: { to: string; icon: string; label: string }[] }[] = [
   { label: 'WORKSPACE', items: [
-    { to: '/', icon: '⌂', label: 'Mix reference' },
-    { to: '/console', icon: '▣', label: 'Console assistant' },
+    { to: '/', icon: '⌂', label: 'Mix Reference' },
+    { to: '/console', icon: '▣', label: 'Console Assistant' },
     { to: '/troubleshoot', icon: '⌕', label: 'Troubleshooting' },
-    { to: '/festival', icon: '◴', label: 'Festival mode' }
+    { to: '/festival', icon: '◴', label: 'Festival Mode' }
   ] },
   { label: 'REFERENCE', items: [
-    { to: '/library', icon: '▤', label: 'Cheat sheets' },
-    { to: '/reference', icon: '≡', label: 'Reference mixes' },
-    { to: '/tools', icon: '≋', label: 'Audio tools' },
-    { to: '/saved', icon: '☆', label: 'Saved cards' }
+    { to: '/library', icon: '▤', label: 'Cheat Sheets' },
+    { to: '/reference', icon: '≡', label: 'Reference Mixes' },
+    { to: '/tools', icon: '≋', label: 'Audio Tools' },
+    { to: '/saved', icon: '☆', label: 'Saved Cards' }
   ] },
   { label: 'PREPARATION', items: [
-    { to: '/artists', icon: '♙', label: 'Artist profiles' },
-    { to: '/glossary', icon: '⇄', label: 'Console terminology' },
-    { to: '/packs', icon: '⤓', label: 'Offline console packs' },
-    { to: '/settings', icon: '⚙', label: 'Settings & data' }
+    { to: '/artists', icon: '♙', label: 'Artist Profiles' },
+    { to: '/glossary', icon: '⇄', label: 'Console Terminology' },
+    { to: '/packs', icon: '⤓', label: 'Offline Console Packs' },
+    { to: '/settings', icon: '⚙', label: 'Settings & Data' }
   ] }
 ];
 const mobileItems = [
@@ -129,7 +129,7 @@ export function Layout({ children, pageKey }: { children: ReactNode; pageKey: st
         <div className="container" id="content" tabIndex={-1}>
           {!persistent && <div className="warning" style={{ marginTop: 0, marginBottom: 14 }}>Browser storage is unavailable (private mode?). Favorites and profiles will not be kept after closing.</div>}
           {children}
-          <footer className="app-footer">SoundCheck · Reference only — it never connects to or controls a mixer. Always verify routing, levels and safe listening conditions.</footer>
+          <footer className="app-footer">Reference only. SoundCheck never controls your desk; always check by ear.</footer>
         </div>
       </main>
       <nav className="mobile-nav" aria-label="Main navigation">

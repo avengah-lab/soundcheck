@@ -23,10 +23,10 @@ export function ArtistsPage() {
 
   return (
     <>
-      <PageHead title="Artist profiles" desc="Channel lists, playback, monitoring needs and preferences." />
+      <PageHead title="Artist Profiles" desc="Channel lists, playback, monitoring needs and preferences." />
       <div className="cols mt">
         <div className="panel">
-          <div className="headrow"><h2>My artists</h2><button className="btn secondary" onClick={create}>New profile</button></div>
+          <div className="headrow"><h2>My Artists</h2><button className="btn secondary" onClick={create}>New profile</button></div>
           <div className="list mt">
             {artists.map((a) => (
               <Link key={a.id} to={`/artists/${a.id}`} replace className={`item ${a.id === active?.id ? 'selected' : ''}`} aria-current={a.id === active?.id ? 'true' : undefined}>

@@ -3,7 +3,7 @@ import type { z } from 'zod';
 
 const raw: z.input<typeof symptomSchema>[] = [
   {
-    id: 'feedback', name: 'Feedback / ringing', emergency: true,
+    id: 'feedback', name: 'Feedback / Ringing', emergency: true,
     aliases: ['squeal', 'howl', 'ringing', 'monitor feedback', 'feeding back', 'whistle', 'screech'],
     layer: ['channel', 'bus', 'output', 'room'],
     quickChecks: ['Pull down the affected monitor send or output immediately (or mute the channel if necessary) — then tell the performer/monitor engineer.', 'Identify which mic and which speaker: wedge, IEM ambient mic or main PA?', 'Has a performer moved, or a mic been pointed at a speaker?'],
@@ -18,7 +18,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     avoid: ['Boosting EQ or sweeping boosts at performance volume to "find" the frequency.', 'Raising monitor level to compensate blindly.']
   },
   {
-    id: 'no-signal', name: 'No signal at FOH', aliases: ['no sound', 'nothing', 'dead channel', 'silent', 'missing', 'no audio'],
+    id: 'no-signal', name: 'No Signal at FOH', aliases: ['no sound', 'nothing', 'dead channel', 'silent', 'missing', 'no audio'],
     layer: ['source', 'channel', 'bus', 'output'],
     quickChecks: ['Is there an input meter on the channel?', 'Is the channel muted, in a muted DCA/mute group, or fader down?', 'Is the channel assigned to main/LR?'],
     likelyCauses: ['Cable, DI, phantom or stagebox patch.', 'Mute group or DCA muted.', 'Channel not assigned to the main bus.', 'Wrong input patch after a scene recall.'],
@@ -31,7 +31,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['patch-signal-flow', 'tracks-routing']
   },
   {
-    id: 'clipping', name: 'Clipping / distortion', aliases: ['clip', 'distorted', 'overload', 'red light', 'crackle'],
+    id: 'clipping', name: 'Clipping / Distortion', aliases: ['clip', 'distorted', 'overload', 'red light', 'crackle'],
     layer: ['source', 'channel', 'output'],
     quickChecks: ['Which meter is red: input, channel, bus or output?', 'Is the distortion on the source itself (amp, DI, pickup)?'],
     likelyCauses: ['Preamp gain too high for the loudest moments.', 'Pad needed on hot line sources.', 'Bus or output overdriven by makeup gain/EQ boosts.'],
@@ -43,7 +43,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['gain-headroom', 'gain-shared']
   },
   {
-    id: 'iem-low', name: 'IEM too quiet', aliases: ['in ear quiet', 'can\'t hear', 'iem low', 'more me', 'pack quiet'],
+    id: 'iem-low', name: 'IEM Too Quiet', aliases: ['in ear quiet', 'can\'t hear', 'iem low', 'more me', 'pack quiet'],
     layer: ['bus', 'output'],
     quickChecks: ['Is the pack volume up and on the correct frequency/channel?', 'Is the transmitter input level/sensitivity appropriate?', 'Is the console mix master and output level correct?'],
     likelyCauses: ['Pack volume low or RF problem.', 'Transmitter input sensitivity mismatched.', 'Mix master low or wrong output patch.'],
@@ -56,7 +56,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     avoid: ['Raising preamp gain to make IEMs louder.']
   },
   {
-    id: 'loud-breaths', name: 'Loud breaths', aliases: ['breathing', 'breath noise', 'gasps', 'inhale', 'breathing loud'],
+    id: 'loud-breaths', name: 'Loud Breaths', aliases: ['breathing', 'breath noise', 'gasps', 'inhale', 'breathing loud'],
     layer: ['channel'],
     quickChecks: ['How much gain reduction and makeup is on the compressor?', 'Is the singer very close to the mic?'],
     likelyCauses: ['Heavy compression plus makeup raising quiet sounds.', 'Close mic technique.'],
@@ -68,7 +68,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['vocal-breaths', 'lead-vocal-comp']
   },
   {
-    id: 'harsh-vocal', name: 'Harsh vocal / mix', aliases: ['harsh', 'brittle', 'piercing', 'shrill', 'edgy', 'painful'],
+    id: 'harsh-vocal', name: 'Harsh Vocal / Mix', aliases: ['harsh', 'brittle', 'piercing', 'shrill', 'edgy', 'painful'],
     layer: ['source', 'channel', 'room'],
     quickChecks: ['Is it one source or the whole mix?', 'Does it happen only when loud (singer pushing)?'],
     likelyCauses: ['Presence boosts stacking across channels.', 'Cymbal/guitar bleed into vocal mics.', 'System/room brightness.'],
@@ -89,7 +89,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['lead-vocal-deess']
   },
   {
-    id: 'muddy-vocal', name: 'Muddy vocal', aliases: ['muddy voice', 'boomy vocal', 'woolly', 'unclear', 'muffled'],
+    id: 'muddy-vocal', name: 'Muddy Vocal', aliases: ['muddy voice', 'boomy vocal', 'woolly', 'unclear', 'muffled'],
     layer: ['source', 'channel'],
     quickChecks: ['Is the HPF engaged?', 'Is the singer cupping or very close to the mic (proximity)?'],
     likelyCauses: ['HPF off or too low.', 'Proximity effect.', 'Low-mid build-up from other sources.'],
@@ -101,7 +101,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['lead-vocal-eq', 'lead-vocal-eq-warm']
   },
   {
-    id: 'vocal-buried', name: 'Vocals buried', aliases: ['can\'t hear vocals', 'vocal lost', 'vocals too quiet', 'masked'],
+    id: 'vocal-buried', name: 'Vocals Buried', aliases: ['can\'t hear vocals', 'vocal lost', 'vocals too quiet', 'masked'],
     layer: ['channel', 'bus'],
     quickChecks: ['Is the vocal level actually lower (fader/DCA)?', 'Are tracks/keys/guitars too loud?'],
     likelyCauses: ['Band or tracks too loud.', 'Competing instruments in presence range.', 'Vocal compression too light for a dynamic singer.'],
@@ -113,7 +113,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['lead-vocal-eq', 'tracks-vocal-space', 'keys-eq', 'lead-vocal-comp']
   },
   {
-    id: 'kick-no-punch', name: 'Kick lacks punch', aliases: ['kick no punch', 'weak kick', 'kick thin', 'no thump'],
+    id: 'kick-no-punch', name: 'Kick Lacks Punch', aliases: ['kick no punch', 'weak kick', 'kick thin', 'no thump'],
     layer: ['source', 'channel'],
     quickChecks: ['Mic position and polarity?', 'Compressor attack too fast?'],
     likelyCauses: ['Mic placement.', 'Fast compressor attack killing the transient.', 'Bass masking the kick.'],
@@ -125,7 +125,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['kick-eq', 'kick-comp']
   },
   {
-    id: 'kick-bass-conflict', name: 'Kick and bass clash', aliases: ['bass muddy', 'low end mud', 'boomy low end', 'bass kick'],
+    id: 'kick-bass-conflict', name: 'Kick and Bass Clash', aliases: ['bass muddy', 'low end mud', 'boomy low end', 'bass kick'],
     layer: ['channel', 'room'],
     quickChecks: ['Which source should own the lowest octave in this genre?', 'Is the room booming at one note?'],
     likelyCauses: ['Both sources boosted in the same region.', 'Room mode.'],
@@ -134,7 +134,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['kick-eq', 'bass-eq', 'bass-comp']
   },
   {
-    id: 'hollow-sound', name: 'Hollow / phasey sound', aliases: ['phasey', 'thin', 'hollow', 'cancellation', 'polarity'],
+    id: 'hollow-sound', name: 'Hollow / Phasey Sound', aliases: ['phasey', 'thin', 'hollow', 'cancellation', 'polarity'],
     layer: ['source', 'channel', 'room'],
     quickChecks: ['Are two mics/DIs on the same source (e.g. bass DI + amp, kick in/out)?', 'Is polarity flipped on one?'],
     likelyCauses: ['Polarity or timing mismatch between sources.', 'Over-EQ (too many cuts).'],
@@ -143,7 +143,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['bass-di-amp', 'pa-tonal-balance']
   },
   {
-    id: 'fx-wet-dry', name: 'FX too wet or dry', aliases: ['too much reverb', 'too wet', 'too dry', 'washy', 'reverb'],
+    id: 'fx-wet-dry', name: 'FX Too Wet or Dry', aliases: ['too much reverb', 'too wet', 'too dry', 'washy', 'reverb'],
     layer: ['bus'],
     quickChecks: ['Is the effect return in the right place and not in monitors?', 'Is the room already reverberant?'],
     likelyCauses: ['Long decay in a live room.', 'Send post-fader levels changing with rides.'],
@@ -155,7 +155,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['vocal-reverb', 'drum-reverb']
   },
   {
-    id: 'track-masking', name: 'Tracks masking vocals', aliases: ['track masking vocals', 'tracks too loud', 'backing tracks overpower', 'playback loud'],
+    id: 'track-masking', name: 'Tracks Masking Vocals', aliases: ['track masking vocals', 'tracks too loud', 'backing tracks overpower', 'playback loud'],
     layer: ['channel'],
     quickChecks: ['Tracks fader level vs live vocals?', 'Do tracks contain guide or backing vocals?'],
     likelyCauses: ['Tracks too loud.', 'Recorded vocals/synths in the same range.'],
@@ -167,7 +167,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['tracks-vocal-space', 'tracks-ducking']
   },
   {
-    id: 'wireless-dropout', name: 'Wireless dropouts', aliases: ['rf', 'dropout', 'wireless', 'radio mic', 'cutting out', 'static'],
+    id: 'wireless-dropout', name: 'Wireless Dropouts', aliases: ['rf', 'dropout', 'wireless', 'radio mic', 'cutting out', 'static'],
     layer: ['source'],
     quickChecks: ['Battery level?', 'RF meter on the receiver during dropouts?', 'Is the antenna line-of-sight / distance changed?'],
     likelyCauses: ['Low batteries.', 'Interference or frequency clash.', 'Body blocking / distance.'],
@@ -179,7 +179,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: []
   },
   {
-    id: 'monitor-changes', name: 'Monitor mix changes with FOH', aliases: ['monitor changes', 'wedge changes when fader', 'pre fader', 'pre-fader', 'post fader'],
+    id: 'monitor-changes', name: 'Monitor Mix Changes with FOH', aliases: ['monitor changes', 'wedge changes when fader', 'pre fader', 'pre-fader', 'post fader'],
     layer: ['bus'],
     quickChecks: ['Are monitor sends tapped post-fader?', 'Are you riding a DCA that affects monitors?'],
     likelyCauses: ['Post-fader monitor sends.', 'Post-EQ taps reacting to FOH EQ.'],
@@ -188,7 +188,7 @@ const raw: z.input<typeof symptomSchema>[] = [
     cardIds: ['prepost-sends', 'bgv-group']
   },
   {
-    id: 'stereo-mono', name: 'Stereo / mono cancellation', aliases: ['mono', 'stereo missing', 'parts missing', 'phase cancellation'],
+    id: 'stereo-mono', name: 'Stereo / Mono Cancellation', aliases: ['mono', 'stereo missing', 'parts missing', 'phase cancellation'],
     layer: ['source', 'channel', 'output'],
     quickChecks: ['Do parts disappear when summed to mono?', 'Is the PA actually stereo for the whole audience?'],
     likelyCauses: ['Wide stereo effects on keys/tracks.', 'Polarity issue on one side.'],

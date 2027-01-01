@@ -22,32 +22,34 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHead title="Settings & data" desc="Display, backups and the optional online coach." />
+      <PageHead title="Settings & Data" desc="Display, backups and the optional online coach." />
       <div className="cols mt">
         <div className="panel">
           <h2>Display</h2>
           <div className="field">
             <span className="label" id="theme-l">Theme</span>
             <div className="view-switch" role="group" aria-labelledby="theme-l">
-              <button type="button" aria-pressed={prefs.theme === 'dark'} onClick={() => setPreferences({ theme: 'dark' })}>Dark (default)</button>
-              <button type="button" aria-pressed={prefs.theme === 'daylight'} onClick={() => setPreferences({ theme: 'daylight' })}>Daylight high-contrast</button>
+              <button type="button" aria-pressed={prefs.theme === 'dark'} onClick={() => setPreferences({ theme: 'dark' })}>Dark</button>
+              <button type="button" aria-pressed={prefs.theme === 'daylight'} onClick={() => setPreferences({ theme: 'daylight' })}>Daylight</button>
             </div>
           </div>
           <label className="step" style={{ cursor: 'pointer', alignItems: 'center' }}>
             <input type="checkbox" checked={prefs.largeText} onChange={(e) => setPreferences({ largeText: e.target.checked })} />
-            <div><strong>Large text</strong><div className="mini">Bigger text and values for low light and arm’s length.</div></div>
+            <div><strong>Large Text</strong><div className="mini">Bigger text and values for low light and arm’s length.</div></div>
           </label>
 
-          <h2 className="mt" id="ai">Online console coach (optional)</h2>
+          <details className="disclosure mt" id="ai">
+            <summary>Online Console Coach (Optional)</summary>
           <p>Off by default. When on, the Console page can send <strong>only your question, the selected console model and task</strong> to a coach server you run (never artist or show details). The server may call a paid AI provider if you configure one — that is your choice and cost. It does not work offline; offline answers are always available.</p>
           <label className="step" style={{ cursor: 'pointer', alignItems: 'center' }}>
             <input type="checkbox" checked={prefs.aiConsent} onChange={(e) => setPreferences({ aiConsent: e.target.checked })} />
-            <div><strong>Allow online coach requests</strong><div className="mini">Requires the coach server (see README). Without it you will see a “not running” message.</div></div>
+            <div><strong>Allow Online Coach Requests</strong><div className="mini">Requires the coach server (see README). Without it you will see a “not running” message.</div></div>
           </label>
+          </details>
         </div>
 
         <div className="panel">
-          <h2>Backup & restore</h2>
+          <h2>Backup & Restore</h2>
           <p>Favourites, notes, recent cards, preferences, artist profiles and show plans are stored only on this device{persistent ? '' : ' (currently NOT persisting — storage unavailable)'}. Export a backup before clearing browser data or changing phones.</p>
           <div className="btn-row">
             <button className="btn" onClick={() => { downloadText(`soundcheck-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exportUserData(), null, 2), 'application/json'); toast('Backup exported'); }}>Export backup (JSON)</button>
@@ -70,7 +72,7 @@ export function SettingsPage() {
             </div>
           )}
 
-          <h2 className="mt">About this build</h2>
+          <h2 className="mt">About This Build</h2>
           <p>Content version {CONTENT_VERSION} · {cards.length} reference cards · <Link to="/coverage">Coverage & verification status</Link></p>
           <p>SoundCheck is a personal reference. It does not connect to, automate or control any mixer. Every setting is a starting point. Console steps are shown as exact only when checked against manufacturer documentation.</p>
         </div>

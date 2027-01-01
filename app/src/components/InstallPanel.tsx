@@ -17,7 +17,7 @@ export function InstallPanel({ onClose, compact = false }: { onClose?: () => voi
       <div className="install-head">
         <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width={44} height={44} />
         <div>
-          <h2 id="install-title">Add SoundCheck to your home screen</h2>
+          <h2 id="install-title">Add SoundCheck to Your Home Screen</h2>
           <p className="muted small">It opens full screen like an app and works with no signal at the gig.</p>
         </div>
       </div>

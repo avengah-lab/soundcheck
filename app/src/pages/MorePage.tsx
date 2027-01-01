@@ -5,7 +5,7 @@ import { PageHead } from '../components/ui';
 const onMobileBar = ['/', '/library', '/console', '/saved'];
 
 export function MorePage() {
-  const items = [...navGroups.flatMap((g) => g.items).filter((i) => !onMobileBar.includes(i.to)), { to: '/install', icon: '📲', label: 'Install on your phone' }, { to: '/coverage', icon: '☑', label: 'Content coverage & verification' }];
+  const items = [...navGroups.flatMap((g) => g.items).filter((i) => !onMobileBar.includes(i.to)), { to: '/install', icon: '⇣', label: 'Install on Your Phone' }, { to: '/coverage', icon: '☑', label: 'Content Coverage & Verification' }];
   return (
     <>
       <PageHead title="More" desc="Tools and show preparation." />

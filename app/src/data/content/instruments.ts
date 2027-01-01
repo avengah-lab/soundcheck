@@ -3,7 +3,7 @@ import { card, p, br } from './helpers';
 export const instrumentCards = [
   card({
     id: 'bass-eq',
-    title: 'Bass guitar definition',
+    title: 'Bass Guitar Definition',
     shortDescription: 'Keep the low end round and distinct from kick.',
     sourceIds: ['bass'],
     processorType: 'eq',
@@ -33,7 +33,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'bass-comp',
-    title: 'Bass compression',
+    title: 'Bass Compression',
     shortDescription: 'Maintain consistent low-end energy with a natural attack.',
     sourceIds: ['bass'],
     processorType: 'compression',
@@ -48,7 +48,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'bass-di-amp',
-    title: 'Bass DI + amp blend',
+    title: 'Bass DI + Amp Blend',
     shortDescription: 'Combine DI and mic without phase cancellation.',
     sourceIds: ['bass'],
     processorType: 'routing',
@@ -63,7 +63,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'guitar-eq',
-    title: 'Electric guitar balance',
+    title: 'Electric Guitar Balance',
     shortDescription: 'Make guitar sit around the vocal and keys.',
     sourceIds: ['electric-guitar'],
     processorType: 'eq',
@@ -88,7 +88,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'acoustic-eq',
-    title: 'Acoustic guitar clarity',
+    title: 'Acoustic Guitar Clarity',
     shortDescription: 'Control pickup boom and brittle attack.',
     sourceIds: ['acoustic-guitar'],
     processorType: 'eq',
@@ -112,7 +112,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'acoustic-comp',
-    title: 'Acoustic guitar compression',
+    title: 'Acoustic Guitar Compression',
     shortDescription: 'Even out strumming and picking dynamics.',
     sourceIds: ['acoustic-guitar'],
     processorType: 'compression',
@@ -127,7 +127,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'piano-eq',
-    title: 'Piano clarity',
+    title: 'Piano Clarity',
     shortDescription: 'Natural piano that stays clear of vocals and bass.',
     sourceIds: ['piano'],
     processorType: 'eq',
@@ -150,7 +150,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'piano-comp',
-    title: 'Piano compression',
+    title: 'Piano Compression',
     shortDescription: 'Gentle control for wide piano dynamics.',
     sourceIds: ['piano'],
     processorType: 'compression',
@@ -165,7 +165,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'keys-eq',
-    title: 'Keyboards & pads',
+    title: 'Keyboards & Pads',
     shortDescription: 'Keep keys musical without masking vocals.',
     sourceIds: ['keys'],
     processorType: 'eq',
@@ -190,7 +190,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'horns-eq',
-    title: 'Horn section',
+    title: 'Horn Section',
     shortDescription: 'Bright, punchy horns without piercing stabs.',
     sourceIds: ['horns'],
     processorType: 'eq',
@@ -213,7 +213,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'horns-comp',
-    title: 'Horn compression',
+    title: 'Horn Compression',
     shortDescription: 'Tame stab peaks while keeping punch.',
     sourceIds: ['horns'],
     processorType: 'compression',
@@ -228,7 +228,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'strings-eq',
-    title: 'Strings (pickups & mics)',
+    title: 'Strings (Pickups & Mics)',
     shortDescription: 'Natural violin/cello tone from pickups without quack or feedback.',
     sourceIds: ['strings'],
     processorType: 'eq',
@@ -251,7 +251,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'tracks-routing',
-    title: 'Backing track routing',
+    title: 'Backing Track Routing',
     shortDescription: 'Keep playback reliable and click out of the PA.',
     sourceIds: ['tracks'],
     processorType: 'routing',
@@ -274,7 +274,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'tracks-vocal-space',
-    title: 'Tracks vs vocals',
+    title: 'Tracks vs Vocals',
     shortDescription: 'Stop backing tracks masking live vocals.',
     sourceIds: ['tracks', 'lead-vocal'],
     processorType: 'eq',
@@ -299,7 +299,7 @@ export const instrumentCards = [
   }),
   card({
     id: 'tracks-ducking',
-    title: 'Vocal-keyed track ducking',
+    title: 'Vocal-Keyed Track Ducking',
     shortDescription: 'Create subtle space in dense backing tracks.',
     sourceIds: ['tracks'],
     processorType: 'dynamics',

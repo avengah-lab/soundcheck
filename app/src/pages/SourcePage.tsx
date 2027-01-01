@@ -1,3 +1,4 @@
+import { useTabSwipe } from '../lib/useTabSwipe';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { cardsForSource, filterLabel, processorLabels } from '../data';
 import { sourceById } from '../data/sources';
@@ -10,6 +11,9 @@ export function SourcePage() {
   const { sourceId = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const source = sourceById.get(sourceId);
+  const swipeFilters = source ? ['All', ...new Set(cardsForSource(source.id).map((c) => filterLabel(c.processorType)))] : [];
+  const swipeActive = swipeFilters.includes(params.get('filter') ?? '') ? params.get('filter')! : 'All';
+  useTabSwipe(swipeFilters, swipeActive, (f) => setParams(f === 'All' ? {} : { filter: f }, { replace: true }), '.source-tabs');
   if (!source) return <div className="empty">Unknown source. <Link to="/">All sources</Link></div>;
 
   const list = cardsForSource(source.id);
@@ -32,7 +36,7 @@ export function SourcePage() {
       </div>
       {gain && (
         <details className="gain-box">
-          <summary><span className="gain-label">Input gain</span><strong>{GAIN_TARGET.peak}</strong><span className="gain-need">{gainNeedLabel[gain.need]}</span></summary>
+          <summary><span className="gain-label">Input Gain</span><strong>{GAIN_TARGET.peak}</strong><span className="gain-need">{gainNeedLabel[gain.need]}</span></summary>
           <p className="small">{gain.note}</p>
           <p className="muted small">The meter target is the same for every channel; the preamp gain to reach it differs by mic, player and console, so no fixed gain number is given. {GAIN_TARGET.note} <CardLink id="gain-headroom">Gain staging guide</CardLink></p>
         </details>

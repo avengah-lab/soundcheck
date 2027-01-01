@@ -3,7 +3,7 @@ import { card, p, br } from './helpers';
 export const drumCards = [
   card({
     id: 'kick-eq',
-    title: 'Kick drum punch',
+    title: 'Kick Drum Punch',
     shortDescription: 'Find weight and attack without clouding the bass guitar.',
     sourceIds: ['kick'],
     processorType: 'eq',
@@ -39,7 +39,7 @@ export const drumCards = [
   }),
   card({
     id: 'kick-comp',
-    title: 'Kick compression',
+    title: 'Kick Compression',
     shortDescription: 'Add consistency while protecting the impact of the transient.',
     sourceIds: ['kick'],
     processorType: 'compression',
@@ -56,7 +56,7 @@ export const drumCards = [
   }),
   card({
     id: 'kick-gate',
-    title: 'Kick gate / expander',
+    title: 'Kick Gate / Expander',
     shortDescription: 'Tighten the kick by reducing bleed between hits.',
     sourceIds: ['kick'],
     processorType: 'gate',
@@ -70,7 +70,7 @@ export const drumCards = [
   }),
   card({
     id: 'snare-eq',
-    title: 'Snare body & crack',
+    title: 'Snare Body & Crack',
     shortDescription: 'Balance the fundamental, snap and bleed.',
     sourceIds: ['snare'],
     processorType: 'eq',
@@ -95,7 +95,7 @@ export const drumCards = [
   }),
   card({
     id: 'snare-comp',
-    title: 'Snare compression',
+    title: 'Snare Compression',
     shortDescription: 'Control the loudest hits without sacrificing crack and ghost notes.',
     sourceIds: ['snare'],
     processorType: 'compression',
@@ -110,7 +110,7 @@ export const drumCards = [
   }),
   card({
     id: 'snare-gate',
-    title: 'Snare gate (use with care)',
+    title: 'Snare Gate (Use with Care)',
     shortDescription: 'Reduce bleed only if ghost notes are not part of the groove.',
     sourceIds: ['snare'],
     processorType: 'gate',
@@ -125,7 +125,7 @@ export const drumCards = [
   }),
   card({
     id: 'toms-eq',
-    title: 'Tom fullness',
+    title: 'Tom Fullness',
     shortDescription: 'Round toms with attack, minus boxy ring.',
     sourceIds: ['toms'],
     processorType: 'eq',
@@ -149,7 +149,7 @@ export const drumCards = [
   }),
   card({
     id: 'toms-gate',
-    title: 'Tom gate / expander',
+    title: 'Tom Gate / Expander',
     shortDescription: 'Keep tom mics from adding cymbal wash and ring.',
     sourceIds: ['toms'],
     processorType: 'gate',
@@ -163,7 +163,7 @@ export const drumCards = [
   }),
   card({
     id: 'hihat-eq',
-    title: 'Hi-hat control',
+    title: 'Hi-Hat Control',
     shortDescription: 'Clean hi-hat definition without harshness.',
     sourceIds: ['hihat'],
     processorType: 'eq',
@@ -187,7 +187,7 @@ export const drumCards = [
   }),
   card({
     id: 'overheads-eq',
-    title: 'Overheads & cymbals',
+    title: 'Overheads & Cymbals',
     shortDescription: 'Cymbal shimmer without harshness or low-end clutter.',
     sourceIds: ['overheads'],
     processorType: 'eq',
@@ -210,7 +210,7 @@ export const drumCards = [
   }),
   card({
     id: 'drum-bus-comp',
-    title: 'Drum bus glue',
+    title: 'Drum Bus Glue',
     shortDescription: 'Gentle bus compression to make the kit feel like one instrument.',
     sourceIds: ['drum-bus'],
     processorType: 'compression',
@@ -225,7 +225,7 @@ export const drumCards = [
   }),
   card({
     id: 'drum-reverb',
-    title: 'Snare & drum reverb',
+    title: 'Snare & Drum Reverb',
     shortDescription: 'A short plate or room that adds size without wash.',
     sourceIds: ['snare', 'toms', 'drum-bus'],
     processorType: 'reverb',
@@ -240,7 +240,7 @@ export const drumCards = [
   }),
   card({
     id: 'percussion-eq',
-    title: 'Hand percussion',
+    title: 'Hand Percussion',
     shortDescription: 'Congas, bongos and shakers that sparkle without spiking.',
     sourceIds: ['percussion'],
     processorType: 'eq',

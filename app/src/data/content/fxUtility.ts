@@ -3,7 +3,7 @@ import { card, p, br } from './helpers';
 export const fxCards = [
   card({
     id: 'vocal-reverb',
-    title: 'Vocal reverb in a live room',
+    title: 'Vocal Reverb in a Live Room',
     shortDescription: 'Add depth without losing intelligibility.',
     sourceIds: ['lead-vocal', 'backing-vocal'],
     processorType: 'reverb',
@@ -23,7 +23,7 @@ export const fxCards = [
   }),
   card({
     id: 'vocal-plate',
-    title: 'Plate vocal reverb',
+    title: 'Plate Vocal Reverb',
     shortDescription: 'Sense of depth and sustain without a long room wash.',
     sourceIds: ['lead-vocal', 'backing-vocal'],
     processorType: 'reverb',
@@ -39,7 +39,7 @@ export const fxCards = [
   }),
   card({
     id: 'vocal-delay-tempo',
-    title: 'Tempo-synced vocal delay',
+    title: 'Tempo-Synced Vocal Delay',
     shortDescription: 'Rhythmic echoes without obscuring lyrics.',
     sourceIds: ['lead-vocal'],
     processorType: 'delay',
@@ -55,7 +55,7 @@ export const fxCards = [
   }),
   card({
     id: 'vocal-slapback',
-    title: 'Slapback vocal delay',
+    title: 'Slapback Vocal Delay',
     shortDescription: 'Short doubling effect for character without repeating echoes.',
     sourceIds: ['lead-vocal'],
     processorType: 'delay',
@@ -72,7 +72,7 @@ export const fxCards = [
 export const monitorCards = [
   card({
     id: 'iem-mix',
-    title: 'IEM mix starting point',
+    title: 'IEM Mix Starting Point',
     shortDescription: 'Build a clear personal mix at a safe listening level.',
     sourceIds: ['monitors'],
     processorType: 'monitoring',
@@ -88,7 +88,7 @@ export const monitorCards = [
   }),
   card({
     id: 'iem-low-level',
-    title: 'IEM too quiet',
+    title: 'IEM Too Quiet',
     shortDescription: 'Trace low in-ear level safely through the chain.',
     sourceIds: ['monitors'],
     processorType: 'monitoring',
@@ -103,7 +103,7 @@ export const monitorCards = [
   }),
   card({
     id: 'wedge-ringout',
-    title: 'Ring out a wedge',
+    title: 'Ring Out a Wedge',
     shortDescription: 'Identify problem frequencies with minimal, narrow cuts.',
     sourceIds: ['monitors'],
     processorType: 'feedback',
@@ -119,7 +119,7 @@ export const monitorCards = [
   }),
   card({
     id: 'prepost-sends',
-    title: 'Pre/post-fader sends',
+    title: 'Pre/Post-Fader Sends',
     shortDescription: 'Keep monitor levels independent of FOH rides.',
     sourceIds: ['monitors', 'routing'],
     processorType: 'routing',
@@ -137,7 +137,7 @@ export const monitorCards = [
 export const utilityCards = [
   card({
     id: 'gain-headroom',
-    title: 'Input gain & headroom',
+    title: 'Input Gain & Headroom',
     shortDescription: 'Set clean, consistent input levels before processing.',
     sourceIds: ['gain'],
     processorType: 'gain',
@@ -153,7 +153,7 @@ export const utilityCards = [
   }),
   card({
     id: 'gain-shared',
-    title: 'Shared preamps (FOH + monitors)',
+    title: 'Shared Preamps (FOH + Monitors)',
     shortDescription: 'Handle gain and phantom safely when two consoles share a stage rack.',
     sourceIds: ['gain', 'monitors'],
     processorType: 'gain',
@@ -167,7 +167,7 @@ export const utilityCards = [
   }),
   card({
     id: 'patch-signal-flow',
-    title: 'Patch & signal flow',
+    title: 'Patch & Signal Flow',
     shortDescription: 'Trace a missing signal from source to output.',
     sourceIds: ['routing'],
     processorType: 'routing',
@@ -182,7 +182,7 @@ export const utilityCards = [
   }),
   card({
     id: 'virtual-soundcheck',
-    title: 'Virtual soundcheck',
+    title: 'Virtual Soundcheck',
     shortDescription: 'Use recorded inputs to refine FOH without the band.',
     sourceIds: ['routing'],
     processorType: 'routing',
@@ -196,7 +196,7 @@ export const utilityCards = [
   }),
   card({
     id: 'stereo-mono',
-    title: 'Stereo to mono compatibility',
+    title: 'Stereo to Mono Compatibility',
     shortDescription: 'Keep a consistent mix across audience positions.',
     sourceIds: ['routing', 'tracks', 'keys'],
     processorType: 'routing',
@@ -211,7 +211,7 @@ export const utilityCards = [
   }),
   card({
     id: 'pa-tonal-balance',
-    title: 'PA tonal balance',
+    title: 'PA Tonal Balance',
     shortDescription: 'Assess coverage and tonal problems before channel EQ.',
     sourceIds: ['routing'],
     processorType: 'feedback',

@@ -45,7 +45,7 @@ export function CardTile({ card, showChart = true }: { card: Card; showChart?: b
         ))}
       </div>
       <div className="graph-foot">
-        {card.eqExample ? <span className="illustrative-tag">Illustrative curve</span> : card.transfer ? <span className="illustrative-tag">Starting point</span> : <span />}
+        <span />
         <CardLink id={card.id} className="graph-more" ariaLabel={`View guide: ${card.title}`}>View guide</CardLink>
       </div>
     </article>

@@ -32,14 +32,14 @@ export function TroubleshootPage() {
         {symptom.emergency && <div className="warning emergency" role="alert"><span className="emergency-badge">Do this first</span><br />{symptom.quickChecks[0]}</div>}
         <div className="cols mt">
           <div className="panel">
-            <h2>Quick checks</h2>
+            <h2>Quick Checks</h2>
             <p>In priority order. Change one thing at a time.</p>
             {symptom.quickChecks.map((c, i) => <div className="step" key={i}><div className="stepnum" aria-hidden="true">{i + 1}</div><div>{c}</div></div>)}
-            <h3 className="mt">Likely causes</h3>
+            <h3 className="mt">Likely Causes</h3>
             <ul className="small">{symptom.likelyCauses.map((c, i) => <li key={i} style={{ margin: '4px 0' }}>{c}</li>)}</ul>
           </div>
           <div className="panel">
-            <h2>Reversible fixes</h2>
+            <h2>Reversible Fixes</h2>
             {symptom.fixes.map((f, i) => (
               <div className="step" key={i}>
                 <div className="stepnum" aria-hidden="true">{i + 1}</div>
@@ -51,7 +51,7 @@ export function TroubleshootPage() {
             {symptom.avoid.length > 0 && <div className="warning"><strong>Avoid</strong><ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{symptom.avoid.map((a, i) => <li key={i}>{a}</li>)}</ul></div>}
             {symptom.cardIds.length > 0 && (
               <>
-                <h3 className="mt">Reference cards</h3>
+                <h3 className="mt">Reference Cards</h3>
                 <div className="list mt">
                   {symptom.cardIds.map((id) => cardById.get(id)).filter(Boolean).map((c) => (
                     <CardLink key={c!.id} id={c!.id} className="item"><span className="grow">{c!.title}</span><span className="right">View ›</span></CardLink>
@@ -69,7 +69,7 @@ export function TroubleshootPage() {
     <>
       <PageHead title="Troubleshooting" desc="Listen, isolate the cause, then make one controlled, reversible change." />
       <div className="panel mt">
-        <h2>Describe the symptom</h2>
+        <h2>Describe the Symptom</h2>
         <div className="field">
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. no sound, vocals buried, feedback" aria-label="Describe symptom" />
         </div>
@@ -78,7 +78,7 @@ export function TroubleshootPage() {
             {list.map((s) => (
               <Link key={s.id} to={`/troubleshoot/${s.id}`} className={`item ${s.emergency ? 'emergency' : ''}`}>
                 <div className="grow">{s.emergency && <span className="emergency-badge">Urgent · </span>}<strong>{s.name}</strong><div className="mini">{s.layer.map((l) => layerLabel[l]).join(' · ')}</div></div>
-                <span className="right">Steps ›</span>
+                <span className="right" aria-hidden="true">›</span>
               </Link>
             ))}
           </div>

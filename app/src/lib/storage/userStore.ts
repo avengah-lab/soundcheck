@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { getDb } from './db';
 import { readLegacyLocalStorage } from './migrate';
-import { sampleArtists, newShow } from '../../data/samples';
+import { RETIRED_SAMPLE_ARTIST_IDS, newShow } from '../../data/samples';
 import { cardById } from '../../data';
 import { consoleById } from '../../data/consoles/models';
 import {
@@ -26,7 +26,7 @@ export type UserState = {
 const defaultPrefs = preferencesSchema.parse({});
 let state: UserState = {
   ready: false, persistent: true, favorites: [], notes: {}, history: [], preferences: defaultPrefs,
-  artists: sampleArtists, shows: [], cachedPackIds: [], migratedFromLegacy: false
+  artists: [], shows: [], cachedPackIds: [], migratedFromLegacy: false
 };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
@@ -72,14 +72,14 @@ export function initUserStore(): Promise<void> {
       let migrated = false;
 
       if (!kv.has('initialized')) {
-        // First run on this device: seed sample artists and migrate any prototype localStorage data.
+        // First run on this device: migrate any prototype localStorage data.
         const legacy = readLegacyLocalStorage();
         if (legacy) {
           favorites = [...new Set([...favorites, ...legacy.favorites])];
           if (legacy.consoleId) prefs = { ...prefs, selectedConsoleId: legacy.consoleId };
           migrated = legacy.favorites.length > 0 || legacy.artists.length > 0 || !!legacy.consoleId;
         }
-        artists = [...sampleArtists, ...(legacy?.artists ?? [])];
+        artists = [...(legacy?.artists ?? [])];
         await db.transaction('rw', db.kv, db.artists, async () => {
           await db.artists.bulkPut(artists);
           await db.kv.bulkPut([
@@ -89,6 +89,12 @@ export function initUserStore(): Promise<void> {
             { key: 'preferences', value: prefs }
           ]);
         });
+      }
+      // older versions seeded example profiles: remove them
+      const retired = artists.filter((a) => a.sample && RETIRED_SAMPLE_ARTIST_IDS.includes(a.id)).map((a) => a.id);
+      if (retired.length) {
+        await db.artists.bulkDelete(retired);
+        artists = artists.filter((a) => !retired.includes(a.id));
       }
       set({
         ready: true, persistent: true, favorites: favorites.filter((id) => cardById.has(id)),
@@ -262,5 +268,5 @@ export async function applyImport(data: UserExport, mode: 'merge' | 'replace') {
 /** Test helper */
 export function __resetUserStoreForTests() {
   initPromise = null;
-  state = { ready: false, persistent: true, favorites: [], notes: {}, history: [], preferences: defaultPrefs, artists: sampleArtists, shows: [], cachedPackIds: [], migratedFromLegacy: false };
+  state = { ready: false, persistent: true, favorites: [], notes: {}, history: [], preferences: defaultPrefs, artists: [], shows: [], cachedPackIds: [], migratedFromLegacy: false };
 }

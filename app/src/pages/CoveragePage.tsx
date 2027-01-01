@@ -11,9 +11,9 @@ export function CoveragePage() {
   const guidesVerified = consoleGuides.filter((g) => g.status === 'docs-verified' || g.status === 'hardware-tested').length;
   return (
     <>
-      <PageHead title="Coverage & verification" desc="Editorial status of every source/processor combination and console guide." />
+      <PageHead title="Coverage & Verification" desc="Editorial status of every source/processor combination and console guide." />
       <div className="panel mt">
-        <h2>Reference cards</h2>
+        <h2>Reference Cards</h2>
         <p>{cards.length} cards · {cards.filter((c) => c.editorialStatus === 'reviewed').length} reviewed · {cards.filter((c) => c.editorialStatus === 'draft').length} draft (original practical advice awaiting human editorial review). “—” = gap, “R” = rarely needed (explained in the app).</p>
         <div className="tablewrap mt">
           <table>
@@ -33,7 +33,7 @@ export function CoveragePage() {
         </div>
       </div>
       <div className="panel mt">
-        <h2>Console guides</h2>
+        <h2>Console Guides</h2>
         <p>{guidesVerified} of {consoleGuides.length} model guides checked against manufacturer documentation. None are hardware tested yet. {consoleModels.length - 1} console models selectable; models without guides show general guidance.</p>
         <div className="tablewrap mt">
           <table>

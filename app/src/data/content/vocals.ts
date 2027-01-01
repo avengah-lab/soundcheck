@@ -3,7 +3,7 @@ import { card, p, br } from './helpers';
 export const vocalCards = [
   card({
     id: 'lead-vocal-eq',
-    title: 'Lead vocal clarity',
+    title: 'Lead Vocal Clarity',
     shortDescription: 'Make the vocal intelligible without adding harshness.',
     sourceIds: ['lead-vocal'],
     processorType: 'eq',
@@ -40,7 +40,7 @@ export const vocalCards = [
   }),
   card({
     id: 'lead-vocal-eq-warm',
-    title: 'Warm R&B / reggae lead',
+    title: 'Warm R&B / Reggae Lead',
     shortDescription: 'Keep body and warmth in soulful or reggae vocals while staying clear.',
     sourceIds: ['lead-vocal'],
     processorType: 'eq',
@@ -74,7 +74,7 @@ export const vocalCards = [
   }),
   card({
     id: 'lead-vocal-comp',
-    title: 'Vocal compression',
+    title: 'Vocal Compression',
     shortDescription: 'Smooth peaks while retaining expression and clarity.',
     sourceIds: ['lead-vocal'],
     processorType: 'compression',
@@ -104,7 +104,7 @@ export const vocalCards = [
   }),
   card({
     id: 'lead-vocal-deess',
-    title: 'Control sibilance',
+    title: 'Control Sibilance',
     shortDescription: 'Manage sharp consonants without dulling the vocal.',
     sourceIds: ['lead-vocal', 'backing-vocal', 'speech'],
     processorType: 'deesser',
@@ -138,7 +138,7 @@ export const vocalCards = [
   }),
   card({
     id: 'vocal-breaths',
-    title: 'Loud breaths & spill',
+    title: 'Loud Breaths & Spill',
     shortDescription: 'Reduce breath noise and stage spill between phrases without chopping words.',
     sourceIds: ['lead-vocal', 'backing-vocal'],
     processorType: 'dynamics',
@@ -162,7 +162,7 @@ export const vocalCards = [
   }),
   card({
     id: 'bgv-eq',
-    title: 'Backing vocal blend',
+    title: 'Backing Vocal Blend',
     shortDescription: 'Help harmony singers sit behind the lead as one stack.',
     sourceIds: ['backing-vocal'],
     processorType: 'eq',
@@ -195,7 +195,7 @@ export const vocalCards = [
   }),
   card({
     id: 'bgv-comp',
-    title: 'Backing vocal compression',
+    title: 'Backing Vocal Compression',
     shortDescription: 'Keep harmony singers consistent without flattening expression.',
     sourceIds: ['backing-vocal'],
     processorType: 'compression',
@@ -219,7 +219,7 @@ export const vocalCards = [
   }),
   card({
     id: 'bgv-group',
-    title: 'Vocal group / DCA',
+    title: 'Vocal Group / DCA',
     shortDescription: 'Ride harmonies as one with a DCA or subgroup.',
     sourceIds: ['backing-vocal', 'lead-vocal'],
     processorType: 'routing',
@@ -242,7 +242,7 @@ export const vocalCards = [
   }),
   card({
     id: 'speech-eq',
-    title: 'Speech & MC clarity',
+    title: 'Speech & MC Clarity',
     shortDescription: 'Clear, natural announcements that do not boom or feed back.',
     sourceIds: ['speech'],
     processorType: 'eq',
@@ -268,7 +268,7 @@ export const vocalCards = [
   }),
   card({
     id: 'speech-comp',
-    title: 'Speech compression',
+    title: 'Speech Compression',
     shortDescription: 'Even out quiet and loud talkers.',
     sourceIds: ['speech'],
     processorType: 'compression',
@@ -283,7 +283,7 @@ export const vocalCards = [
   }),
   card({
     id: 'choir-coverage',
-    title: 'Choir microphone coverage',
+    title: 'Choir Microphone Coverage',
     shortDescription: 'Balance area pickup, spill and gain before feedback.',
     sourceIds: ['choir'],
     processorType: 'gain',
@@ -300,7 +300,7 @@ export const vocalCards = [
   }),
   card({
     id: 'choir-eq',
-    title: 'Choir tone',
+    title: 'Choir Tone',
     shortDescription: 'Natural ensemble tone from area microphones.',
     sourceIds: ['choir'],
     processorType: 'eq',

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useTabSwipe } from '../lib/useTabSwipe';
 import { cards, cardById, processorLabels } from '../data';
 import type { ProcessorType } from '../data/schema';
 import { CardGrid } from '../components/CardTile';
@@ -28,15 +29,16 @@ export function LibraryPage() {
     setParams(p, { replace: true });
   };
   const usedTypes = filterTypes.filter((t) => cards.some((c) => c.processorType === t));
+  useTabSwipe(['all', ...usedTypes], type, (t) => update({ type: t }), '.library-filters');
 
   return (
     <>
-      <PageHead title="Cheat sheets" desc="Original, practical reference cards. Settings are starting points, not prescriptions." />
+      <PageHead title="Cheat Sheets" desc="Original, practical reference cards. Settings are starting points, not prescriptions." />
       <div className="search" role="search">
         <span className="icon" aria-hidden="true">⌕</span>
         <input type="search" value={q} onChange={(e) => update({ q: e.target.value })} placeholder="Search sources, processing, symptoms, console tasks" aria-label="Search cards" autoComplete="off" enterKeyHint="search" />
       </div>
-      <div className="chips" role="group" aria-label="Filter by processing type">
+      <div className="chips library-filters" role="group" aria-label="Filter by processing type">
         {(['all', ...usedTypes] as const).map((t) => (
           <button key={t} type="button" className={`chip ${type === t ? 'active' : ''}`} aria-pressed={type === t} onClick={() => update({ type: t })}>{t === 'all' ? 'All' : processorLabels[t]}</button>
         ))}

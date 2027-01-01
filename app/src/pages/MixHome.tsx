@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useTabSwipe } from '../lib/useTabSwipe';
 import { cards, cardById, cardsForSource, processingTabs, sources } from '../data';
 import { sourceGroups } from '../data/sources';
 import { CardGrid } from '../components/CardTile';
@@ -8,18 +9,13 @@ import { useUser } from '../lib/storage/userStore';
 import { InstallPanel } from '../components/InstallPanel';
 import { installSeen, isStandalone, markInstallSeen } from '../lib/install';
 
-const quick = [
-  { to: '/console', icon: '▣', title: 'Console Assistant', desc: 'Find controls on unfamiliar desks' },
-  { to: '/troubleshoot', icon: '⌕', title: 'Troubleshooting', desc: 'Diagnose what you’re hearing' },
-  { to: '/festival', icon: '◴', title: 'Festival Mode', desc: 'Prepare a fast, stable soundcheck' },
-  { to: '/tools', icon: '≋', title: 'Audio Tools', desc: 'Tempo delay, distance, dB' }
-];
 
 export function MixHome() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const view = params.get('view') === 'processing' ? 'processing' : 'sources';
   const tabId = processingTabs.some((t) => t.id === params.get('tab')) ? params.get('tab')! : 'eq';
+  useTabSwipe(view === 'processing' ? processingTabs.map((t) => t.id) : [], tabId, (id) => setParams({ view: 'processing', tab: id }, { replace: true }), '.mix-tabs');
   const [q, setQ] = useState('');
   const [showInstall, setShowInstall] = useState(() => !isStandalone() && !installSeen());
   const history = useUser((s) => s.history);
@@ -31,7 +27,7 @@ export function MixHome() {
 
   return (
     <>
-      <PageHead title="Mix reference" desc="Find a source or processing setting.">
+      <PageHead title="Mix Reference" desc="Find a source or processing setting.">
         <Link className="btn secondary desktop-only" to="/artists">My artists</Link>
       </PageHead>
       {showInstall && <InstallPanel compact onClose={() => { markInstallSeen(); setShowInstall(false); }} />}
@@ -47,7 +43,7 @@ export function MixHome() {
       )}
       <Link className="ref-shortcut" to="/reference/mrd-drums">
         <span className="source-icon" aria-hidden="true">MRD</span>
-        <span className="grow"><strong>MRD reggae drum settings</strong><span className="muted small" style={{ display: 'block' }}>Desk EQ for every drum channel</span></span>
+        <span className="grow"><strong>MRD Reggae Drum Settings</strong><span className="muted small" style={{ display: 'block' }}>Desk EQ for every drum channel</span></span>
         <span className="right" aria-hidden="true">›</span>
       </Link>
       <div className="view-switch mt" role="group" aria-label="Browse reference">
@@ -57,7 +53,7 @@ export function MixHome() {
 
       {view === 'sources' ? (
         <>
-          <div className="section-head"><h2>Choose a source</h2><Link className="textbtn" to="/library">All {cards.length} cards</Link></div>
+          <div className="section-head"><h2>Choose a Source</h2><Link className="textbtn" to="/library">All {cards.length} cards</Link></div>
           {sourceGroups.map((g) => (
             <section key={g.id} aria-label={g.label}>
               <div className="nav-label source-group-label" style={{ marginLeft: 0 }}>{g.label.toUpperCase()}</div>
@@ -89,12 +85,6 @@ export function MixHome() {
         </>
       )}
 
-      <div className="section-head"><h2>Other tools</h2></div>
-      <div className="channel-grid">
-        {quick.map((m) => (
-          <Link key={m.to} className="module" to={m.to}><span className="micon" aria-hidden="true">{m.icon}</span><h3>{m.title}</h3><span className="desc">{m.desc}</span></Link>
-        ))}
-      </div>
     </>
   );
 }

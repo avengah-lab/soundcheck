@@ -18,7 +18,7 @@ export function FestivalPage() {
 
   return (
     <>
-      <PageHead title="Festival mode" desc="Prepare a fast, stable soundcheck for a short changeover." />
+      <PageHead title="Festival Mode" desc="Prepare a fast, stable soundcheck for a short changeover." />
       <div className="btn-row"><button className="btn" onClick={() => navigate(`/festival/${createShow().id}`)}>New show plan</button></div>
       <div className="list mt">
         {shows.length ? [...shows].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map((s) => (
@@ -36,7 +36,6 @@ function ShowEditor({ show }: { show: ShowPlan }) {
   const navigate = useNavigate();
   const toast = useToast();
   const artists = useUser((s) => s.artists);
-  const favs = useUser((s) => s.preferences.favoriteConsoleIds);
   const globalConsole = useUser((s) => s.preferences.selectedConsoleId);
   const [newItem, setNewItem] = useState('');
   const update = (patch: Partial<ShowPlan>) => upsertShow({ ...show, ...patch });
@@ -75,7 +74,7 @@ function ShowEditor({ show }: { show: ShowPlan }) {
         </div>
 
         <div className="panel">
-          <h2>Show details</h2>
+          <h2>Show Details</h2>
           <p className="mini">Saved automatically on this device.</p>
           <div className="field"><label htmlFor="sh-name">Show name</label><input id="sh-name" value={show.name} onChange={(e) => update({ name: e.target.value })} placeholder="e.g. Summer Frequencies" /></div>
           <div className="two">
@@ -89,7 +88,7 @@ function ShowEditor({ show }: { show: ShowPlan }) {
               {artists.map((a) => <option key={a.id} value={a.id}>{a.name}{a.sample ? ' (example)' : ''}</option>)}
             </select>
           </div>
-          <ConsolePicker value={show.consoleModelId} onChange={(id) => update({ consoleModelId: id })} favorites={favs} label="Console at this show" />
+          <ConsolePicker value={show.consoleModelId} onChange={(id) => update({ consoleModelId: id })} label="Console at this show" />
           <div className="two">
             <div className="field"><label htmlFor="sh-role">Role</label>
               <select id="sh-role" value={show.role} onChange={(e) => update({ role: e.target.value as ShowPlan['role'] })}>{(['FOH', 'Monitors', 'FOH + monitors'] as const).map((r) => <option key={r}>{r}</option>)}</select>

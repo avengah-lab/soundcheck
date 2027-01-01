@@ -23,12 +23,20 @@ const settle = () => new Promise((r) => setTimeout(r, 20));
 beforeEach(() => localStorage.clear());
 
 describe('user store (IndexedDB)', () => {
-  it('seeds example artist profiles on first run, labelled as samples', async () => {
+  it('starts with no artist profiles on first run', async () => {
     await fresh();
     const s = getUserState();
     expect(s.persistent).toBe(true);
-    expect(s.artists.map((a) => a.name)).toEqual(['A.R.T', 'Tomorrow People']);
-    expect(s.artists.every((a) => a.sample)).toBe(true);
+    expect(s.artists).toEqual([]);
+  });
+  it('removes example profiles seeded by older versions, keeps real ones', async () => {
+    await fresh();
+    const base = { notes: '', channels: [], playback: '', monitoring: '', preferences: '', linkedCardIds: [], updatedAt: new Date().toISOString() };
+    upsertArtist({ ...base, id: 'sample-art', name: 'A.R.T', sample: true });
+    upsertArtist({ ...base, id: 'artist-art', name: 'A.R.T', sample: false });
+    await settle();
+    await reload();
+    expect(getUserState().artists.map((a) => a.id)).toEqual(['artist-art']);
   });
   it('favorites and notes persist across reloads', async () => {
     await fresh();
@@ -42,7 +50,8 @@ describe('user store (IndexedDB)', () => {
   });
   it('profile and show edits persist', async () => {
     await fresh();
-    const a = getUserState().artists[0];
+    const a = { id: 'artist-y', name: 'A.R.T', sample: false, notes: '', channels: [], playback: '', monitoring: '', preferences: '', linkedCardIds: [], updatedAt: new Date().toISOString() };
+    upsertArtist(a);
     upsertArtist({ ...a, name: 'A.R.T (edited)' });
     const show = createShow();
     await settle();
@@ -78,6 +87,7 @@ describe('export / import', () => {
   });
   it('round-trips and merge is non-destructive', async () => {
     await fresh();
+    upsertArtist({ id: 'artist-x', name: 'Band X', sample: false, notes: '', channels: [], playback: '', monitoring: '', preferences: '', linkedCardIds: [], updatedAt: new Date().toISOString() });
     toggleFavorite('bass-eq');
     const exported = JSON.stringify(exportUserData());
     expect(JSON.parse(exported).preferences.aiConsent).toBe(false);
@@ -86,11 +96,11 @@ describe('export / import', () => {
     toggleFavorite('kick-eq');
     const p = previewImport(exported);
     if (!p.ok) throw new Error(p.error);
-    expect(p.conflicts.artists.length).toBe(2);
+    expect(p.conflicts.artists.length).toBe(1);
     await applyImport(p.data, 'merge');
     const s = getUserState();
-    expect(s.artists.find((a) => a.id === 'sample-art')?.name).toBe('Changed locally'); // existing kept
-    expect(s.artists.some((a) => a.name === 'A.R.T (imported)')).toBe(true);
+    expect(s.artists.find((a) => a.id === 'artist-x')?.name).toBe('Changed locally'); // existing kept
+    expect(s.artists.some((a) => a.name === 'Band X (imported)')).toBe(true);
     expect(s.favorites.sort()).toEqual(['bass-eq', 'kick-eq']);
   });
   it('replace overwrites everything after explicit choice', async () => {

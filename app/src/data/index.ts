@@ -20,7 +20,7 @@ export const processorLabels: Record<ProcessorType, string> = {
   eq: 'EQ',
   compression: 'Compression',
   gate: 'Gate',
-  deesser: 'De-esser',
+  deesser: 'De-Esser',
   reverb: 'Reverb',
   delay: 'Delay',
   dynamics: 'Dynamics',

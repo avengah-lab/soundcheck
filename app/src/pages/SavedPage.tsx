@@ -14,18 +14,18 @@ export function SavedPage() {
 
   return (
     <>
-      <PageHead title="Saved cards" desc="Your pinned references, stored on this device." />
+      <PageHead title="Saved Cards" desc="Your pinned references, stored on this device." />
       {migrated && <div className="banner mt">Favorites from the earlier prototype were imported.</div>}
       <div className="mt">{saved.length ? <CardGrid cards={saved} /> : <div className="empty">Save any card using the ☆ star. Saved cards stay available offline.</div>}</div>
       {noted.length > 0 && (
         <>
-          <div className="section-head"><h2>Cards with notes</h2></div>
+          <div className="section-head"><h2>Cards with Notes</h2></div>
           <CardGrid cards={noted} />
         </>
       )}
       {history.length > 0 && (
         <>
-          <div className="section-head"><h2>Recently viewed</h2><button className="textbtn" onClick={clearHistory}>Clear</button></div>
+          <div className="section-head"><h2>Recently Viewed</h2><button className="textbtn" onClick={clearHistory}>Clear</button></div>
           <div className="list">
             {history.slice(0, 10).map((h) => {
               const c = cardById.get(h.cardId);

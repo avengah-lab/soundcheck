@@ -8,7 +8,7 @@ import { card, p, br } from './helpers';
 export const genreCards = [
   card({
     id: 'reggae-kick-bass',
-    title: 'Reggae kick & bass lock',
+    title: 'Reggae Kick & Bass Lock',
     shortDescription: 'Deep, round bass with a defined one-drop kick — complementary, not stacked.',
     sourceIds: ['kick', 'bass'],
     processorType: 'eq',
@@ -45,7 +45,7 @@ export const genreCards = [
   }),
   card({
     id: 'reggae-snare',
-    title: 'Reggae snare: rim click & timbale crack',
+    title: 'Reggae Snare: Rim Click & Timbale Crack',
     shortDescription: 'High-tuned, dry snare where the cross-stick on the drop matters as much as the open hit.',
     sourceIds: ['snare'],
     processorType: 'eq',
@@ -85,7 +85,7 @@ export const genreCards = [
   }),
   card({
     id: 'reggae-hats-overheads',
-    title: 'Reggae hi-hat & overheads',
+    title: 'Reggae Hi-Hat & Overheads',
     shortDescription: 'Clear off-beat hat licks, cymbals kept back, overheads used lightly.',
     sourceIds: ['hihat', 'overheads'],
     processorType: 'eq',
@@ -124,7 +124,7 @@ export const genreCards = [
   }),
   card({
     id: 'reggae-skank-bubble',
-    title: 'Skank guitar & bubble organ',
+    title: 'Skank Guitar & Bubble Organ',
     shortDescription: 'Keep the offbeat chop and organ bubble separate and percussive.',
     sourceIds: ['electric-guitar', 'keys'],
     processorType: 'eq',
@@ -158,7 +158,7 @@ export const genreCards = [
   }),
   card({
     id: 'reggae-dub-delay',
-    title: 'Reggae dub delay at 65–85 BPM',
+    title: 'Reggae Dub Delay at 65–85 BPM',
     shortDescription: 'Tempo-locked vocal and snare throws for slow grooves.',
     sourceIds: ['lead-vocal', 'snare'],
     processorType: 'delay',
@@ -186,7 +186,7 @@ export const genreCards = [
   }),
   card({
     id: 'rnb-vocal-space',
-    title: 'R&B vocal space',
+    title: 'R&B Vocal Space',
     shortDescription: 'Warm plate and ad-lib slap that keep a smooth vocal intimate and clear.',
     sourceIds: ['lead-vocal', 'backing-vocal'],
     processorType: 'reverb',

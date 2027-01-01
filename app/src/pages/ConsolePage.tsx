@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { cardById, consoleModels, consoleTasks } from '../data';
 import { findGuide, isAuthoritative } from '../data/consoles/guides';
@@ -7,14 +7,13 @@ import { sourceRefById } from '../data/consoles/sourceRefs';
 import { taskById } from '../data/consoles/tasks';
 import type { ConsoleGuide } from '../data/schema';
 import { CardLink, PageHead, StatusBadge } from '../components/ui';
-import { selectConsole, toggleFavoriteConsole, useUser } from '../lib/storage/userStore';
+import { selectConsole, useUser } from '../lib/storage/userStore';
 import { CoachPanel } from '../components/CoachPanel';
 
 export function ConsolePage() {
   const { taskId = 'compressor' } = useParams();
   const navigate = useNavigate();
   const consoleId = useUser((s) => s.preferences.selectedConsoleId);
-  const favs = useUser((s) => s.preferences.favoriteConsoleIds);
   const task = taskById.get(taskId) ?? taskById.get('compressor')!;
   const model = consoleById.get(consoleId)!;
   const guide = findGuide(consoleId, task.id);
@@ -24,21 +23,16 @@ export function ConsolePage() {
 
   return (
     <>
-      <PageHead title="Console assistant" desc="Choose the desk you are working on, then select a task." />
+      <PageHead title="Console Assistant" desc="Choose the desk you are working on, then select a task." />
       <div className="cols mt">
         <div className="panel">
-          <h2>Console selection</h2>
-          <ConsolePicker value={consoleId} onChange={selectConsole} favorites={favs} />
-          {consoleId !== UNKNOWN_CONSOLE_ID && (
-            <div className="btn-row" style={{ marginTop: 0 }}>
-              <button className="btn secondary" aria-pressed={favs.includes(consoleId)} onClick={() => toggleFavoriteConsole(consoleId)}>{favs.includes(consoleId) ? '★ Favourite desk' : '☆ Add to favourites'}</button>
-            </div>
-          )}
+          <h2>Console Selection</h2>
+          <ConsolePicker value={consoleId} onChange={selectConsole} />
           <p className="mini mt">Interface: {model.interface}{model.firmwareRange ? ` · Firmware: ${model.firmwareRange}` : ''}{model.notes ? ` · ${model.notes}` : ''}</p>
-          <h3 className="mt">What do you need to do?</h3>
+          <h3 className="mt">What Do You Need to Do?</h3>
           <div className="list mt" role="list">
             {consoleTasks.map((t) => (
-              <button key={t.id} role="listitem" className={`item ${t.id === task.id ? 'selected' : ''}`} aria-current={t.id === task.id ? 'true' : undefined} onClick={() => navigate(`/console/${t.id}`, { replace: true })}>
+              <button key={t.id} role="listitem" className={`item ${t.id === task.id ? 'selected' : ''}`} aria-current={t.id === task.id ? 'true' : undefined} onClick={() => { navigate(`/console/${t.id}`, { replace: true }); if (window.matchMedia('(max-width: 760px)').matches) requestAnimationFrame(() => document.getElementById('task-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}>
                 <span className="grow">{t.name}</span>
                 <span className="right">{supportedTasks.has(t.id) ? '✓ verified' : ''} {t.id === task.id ? '●' : '›'}</span>
               </button>
@@ -46,7 +40,7 @@ export function ConsolePage() {
           </div>
         </div>
 
-        <div className="panel" aria-live="polite">
+        <div className="panel task-panel" id="task-panel" aria-live="polite">
           <div className="graph-type">{consoleLabel(consoleId)}</div>
           <h2 style={{ marginTop: 7 }}>{task.name}</h2>
           <p>{task.objective}</p>
@@ -54,7 +48,7 @@ export function ConsolePage() {
           {task.caution && <div className="warning">{task.caution}</div>}
           {authoritative ? <GuideSteps guide={guide!} /> : (
             <>
-              <h3 className="mt">General procedure</h3>
+              <h3 className="mt">General Procedure</h3>
               {task.generalSteps.map((s, i) => <div className="step" key={i}><div className="stepnum" aria-hidden="true">{i + 1}</div><div>{s}</div></div>)}
               <p className="mini mt">
                 {consoleId === UNKNOWN_CONSOLE_ID
@@ -75,7 +69,7 @@ export function ConsolePage() {
           )}
           {card && (
             <>
-              <h3 className="mt">Starting values</h3>
+              <h3 className="mt">Starting Values</h3>
               <div className="metricgrid">{card.summaryParameters.slice(0, 4).map((p, i) => <div className="metric" key={i}><span>{p.label}</span><strong>{p.value}</strong></div>)}</div>
               <CardLink id={card.id} className="btn secondary">Open full reference card</CardLink>
             </>
@@ -91,7 +85,7 @@ function GuideSteps({ guide }: { guide: ConsoleGuide }) {
   return (
     <>
       <p className="mini mt">Firmware: {guide.firmwareRange} · Interface: {guide.interface} · {guide.verifiedOnHardware ? 'Hardware tested' : 'Not hardware tested'} · Reviewed {guide.lastReviewed}</p>
-      {guide.prerequisites.length > 0 && (<><h3 className="mt">Before you start</h3><ul className="small">{guide.prerequisites.map((p, i) => <li key={i}>{p}</li>)}</ul></>)}
+      {guide.prerequisites.length > 0 && (<><h3 className="mt">Before You Start</h3><ul className="small">{guide.prerequisites.map((p, i) => <li key={i}>{p}</li>)}</ul></>)}
       <h3 className="mt">Steps</h3>
       {guide.steps.map((s, i) => (
         <div className="step" key={i}>
@@ -130,39 +124,22 @@ export function Sources({ ids }: { ids: string[] }) {
   );
 }
 
-export function ConsolePicker({ value, onChange, favorites, label = 'Console' }: { value: string; onChange: (id: string) => void; favorites: string[]; label?: string }) {
-  const [filter, setFilter] = useState('');
+export function ConsolePicker({ value, onChange, label = 'Console' }: { value: string; onChange: (id: string) => void; label?: string }) {
   const groups = useMemo(() => {
-    const f = filter.trim().toLowerCase();
-    const list = consoleModels.filter((m) => !f || `${m.manufacturer} ${m.model} ${m.aliases.join(' ')}`.toLowerCase().includes(f) || m.id === value);
-    const byMfr = new Map<string, typeof list>();
-    list.forEach((m) => byMfr.set(m.manufacturer, [...(byMfr.get(m.manufacturer) ?? []), m]));
+    const byMfr = new Map<string, typeof consoleModels>();
+    consoleModels.forEach((m) => byMfr.set(m.manufacturer, [...(byMfr.get(m.manufacturer) ?? []), m]));
     return byMfr;
-  }, [filter, value]);
-  const favModels = favorites.map((id) => consoleById.get(id)).filter((m) => !!m);
+  }, []);
   return (
-    <>
-      {favModels.length > 0 && (
-        <div className="chips" role="group" aria-label="Favourite consoles" style={{ margin: '10px 0 0' }}>
-          {favModels.map((m) => <button key={m.id} type="button" className={`chip ${m.id === value ? 'active' : ''}`} aria-pressed={m.id === value} onClick={() => onChange(m.id)}>{m.model}</button>)}
-        </div>
-      )}
-      <div className="two">
-        <div className="field">
-          <label htmlFor="console-filter">Find a model</label>
-          <input id="console-filter" type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="e.g. CL5, M32, dLive" />
-        </div>
-        <div className="field">
-          <label htmlFor="console-select">{label}</label>
-          <select id="console-select" value={value} onChange={(e) => onChange(e.target.value)}>
-            {[...groups].map(([mfr, list]) => (
-              <optgroup key={mfr} label={mfr}>
-                {list.map((m) => <option key={m.id} value={m.id}>{m.id === UNKNOWN_CONSOLE_ID ? m.model : `${m.manufacturer} ${m.model}`}</option>)}
-              </optgroup>
-            ))}
-          </select>
-        </div>
-      </div>
-    </>
+    <div className="field">
+      <label htmlFor="console-select">{label}</label>
+      <select id="console-select" value={value} onChange={(e) => onChange(e.target.value)}>
+        {[...groups].map(([mfr, list]) => (
+          <optgroup key={mfr} label={mfr}>
+            {list.map((m) => <option key={m.id} value={m.id}>{m.id === UNKNOWN_CONSOLE_ID ? m.model : `${m.manufacturer} ${m.model}`}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </div>
   );
 }

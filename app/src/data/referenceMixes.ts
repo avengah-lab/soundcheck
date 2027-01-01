@@ -46,8 +46,8 @@ const hs = (freq: number, gain: number, note?: string): EqBand => ({ type: 'high
 export const referenceMixes: RefMix[] = [
   {
     id: 'mrd-drums',
-    title: 'MRD reggae drum mix',
-    shortTitle: 'MRD drums',
+    title: 'MRD Reggae Drum Mix',
+    shortTitle: 'MRD Drums',
     summary:
       'Drum settings from a Modern Reggae Drummer session (sampled kit, 72 BPM), read from your screenshots and converted to settings you can dial in on a live desk.',
     session: [
@@ -79,7 +79,7 @@ export const referenceMixes: RefMix[] = [
         ]
       },
       {
-        id: 'snare-top', name: 'Snare top', tape: 'SNR TOP', sourceId: 'snare', fader: -15.1,
+        id: 'snare-top', name: 'Snare Top', tape: 'SNR TOP', sourceId: 'snare', fader: -15.1,
         studio: [
           'Pro-Q 3 "Timbale" (same EQ as the timbale channel): steep HPF ~150 Hz, +6.5 dB at ~200 Hz, +9.5 dB at ~550 Hz, about −4 dB from 1–2 kHz, high shelf about +10 dB at 7 kHz rising towards 20 kHz.',
           'API 550A: LF shelf +4 dB at 100 Hz, MF −4 dB at 800 Hz, HF shelf +6 dB at 10 kHz.',
@@ -99,7 +99,7 @@ export const referenceMixes: RefMix[] = [
         ]
       },
       {
-        id: 'snare-bottom', name: 'Snare bottom', tape: 'SNR BOT', sourceId: 'snare', fader: -18.1,
+        id: 'snare-bottom', name: 'Snare Bottom', tape: 'SNR BOT', sourceId: 'snare', fader: -18.1,
         studio: [
           'Pro-Q 3 "Snare 1 bottom – Bleed Control and Resonance": HPF ~155 Hz, +3 to +5 dB around 250 Hz, dynamic cut about −8 dB at ~700 Hz (only when it rings), about −6 dB wide at ~7.5 kHz, output +1 dB.',
           'API 550A: same as the top (LF +4 at 100 Hz shelf, MF −4 at 800 Hz, HF +6 at 10 kHz shelf).',
@@ -118,7 +118,7 @@ export const referenceMixes: RefMix[] = [
         ]
       },
       {
-        id: 'cross-stick', name: 'Cross-stick', tape: 'X-STICK', sourceId: 'snare', fader: -20.5,
+        id: 'cross-stick', name: 'Cross-Stick', tape: 'X-STICK', sourceId: 'snare', fader: -20.5,
         studio: ['Its own sample output with no plugins, about 5 dB under the snare top. The desk settings are typical starting points for a dedicated rim mic, not from the session.'],
         console: { hpf: { freq: 200, slope: 24 }, bands: [p(350, -3, 1.5, 'boxy snare body; the top mic has that'), p(800, 2, 1.5, 'woody knock'), p(3000, 3, 1.2, 'click'), hs(8000, -3, 'hi-hat bleed')] },
         desk: [
@@ -133,7 +133,7 @@ export const referenceMixes: RefMix[] = [
         ]
       },
       {
-        id: 'hihat', name: 'Hi-hat', tape: 'HAT', sourceId: 'hihat', fader: -19.1,
+        id: 'hihat', name: 'Hi-Hat', tape: 'HAT', sourceId: 'hihat', fader: -19.1,
         studio: [
           'Pro-Q 3 "HiHat 2 – Accenting High-Mids": gentle 6 dB/oct roll-off from ~500 Hz (about −12 dB at 225 Hz, −3 dB at 1 kHz).',
           'Dynamic cuts around 650 Hz, 4.8 kHz (narrow) and 8 kHz that only act on loud hits.',
@@ -149,7 +149,7 @@ export const referenceMixes: RefMix[] = [
         ]
       },
       {
-        id: 'tom-high', name: 'Tom high', tape: 'TOM 1', sourceId: 'toms', fader: -17.1,
+        id: 'tom-high', name: 'Tom High', tape: 'TOM 1', sourceId: 'toms', fader: -17.1,
         studio: [
           'Pro-Q 3 "Tom High": HPF ~93 Hz, boosts around 175–190 Hz that keep 100–200 Hz near 0 dB.',
           'Cuts: about −10 dB at ~370 Hz, narrow −28 dB at ~480 Hz, narrow −25 dB at ~1.2 kHz.',
@@ -162,7 +162,7 @@ export const referenceMixes: RefMix[] = [
         live: ['Tom mics hear the cymbals. +8 dB at 6.5 kHz lifts them too, so back it off if the cymbals get louder when you open the toms.']
       },
       {
-        id: 'tom-low', name: 'Tom low', tape: 'TOM 3', sourceId: 'toms', fader: -16.1,
+        id: 'tom-low', name: 'Tom Low', tape: 'TOM 3', sourceId: 'toms', fader: -16.1,
         studio: [
           'Pro-Q 3 "Tom Low": HPF ~70 Hz, +3 dB at ~155 Hz.',
           'Cuts of about −9 dB at ~275 Hz, ~570 Hz and ~1 kHz (net −15 dB at 550 Hz).',
@@ -200,7 +200,7 @@ export const referenceMixes: RefMix[] = [
         ]
       },
       {
-        id: 'drum-bus', name: 'Drum bus', tape: 'DRUM BUS', sourceId: 'drum-bus',
+        id: 'drum-bus', name: 'Drum Bus', tape: 'DRUM BUS', sourceId: 'drum-bus',
         studio: [
           'PuigTec EQP-1A #1: low frequency 60 Hz, boost 3 and atten 3 (the Pultec trick: more thump with a dip just above). High frequency 10 kHz, boost 5, bandwidth 10 (broad). Atten select 20 kHz, atten 1. Gain 0.',
           'L1 limiter: threshold −17.7 dB, ceiling −0.1 dB, release 1.00 ms. The input peaked around −28 dB, below the threshold, so it was mostly adding about 17.6 dB of level and only catching peaks.',
@@ -216,7 +216,7 @@ export const referenceMixes: RefMix[] = [
         live: ['Pultec curves are broad and musical; a digital shelf and bell only get close. Set them by ear.']
       },
       {
-        id: 'vocal-bus', name: 'Vocal bus', tape: 'VOX BUS',
+        id: 'vocal-bus', name: 'Vocal Bus', tape: 'VOX BUS',
         studio: ['From the MRD notes: compressor on the vocal bus for glue. Fast attack 0.1, release 0.5, ratio 2:1, aiming for 1–2 dB of gain reduction.'],
         desk: [
           { label: 'Comp', text: 'Glue: ratio 2:1, attack 0.1 ms (fastest), release 0.5 s, 1–2 dB of gain reduction.' }

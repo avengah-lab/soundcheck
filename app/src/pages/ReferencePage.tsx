@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTabSwipe } from '../lib/useTabSwipe';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { EqChart } from '../components/EqChart';
 import { PageHead, useToast } from '../components/ui';
@@ -36,6 +37,8 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
 
       {c.console ? (
         <>
+          <EqChart example={{ kind: 'response', bands, caption: '' }} title={`${c.name} console EQ curve`} bandAxis />
+          <p className="ref-eq-tag"><span className="ref-dyn-label">EQ</span></p>
           <table className="ref-table">
             <thead><tr><th scope="col">Band</th><th scope="col">Type</th><th scope="col">Freq</th><th scope="col">Gain</th><th scope="col">Q</th></tr></thead>
             <tbody>
@@ -57,7 +60,6 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
           {c.desk?.map((d) => (
             <p key={d.label} className="ref-dyn"><span className="ref-dyn-label">{d.label}</span>{d.text}{d.typical && <span className="ref-typical"> Typical reggae start, not from the session.</span>}</p>
           ))}
-          <EqChart example={{ kind: 'response', bands, caption: '' }} title={`${c.name} console EQ curve`} />
         </>
       ) : (
         c.desk?.length ? c.desk.map((d) => (
@@ -69,8 +71,8 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
         {(!!c.console || !!c.desk?.length) && <button type="button" className="btn secondary" onClick={copy}>Copy settings</button>}
       </div>
 
-      <Fold title="Live notes" items={c.live} />
-      <Fold title="In the studio session" items={[...c.studio, ...(c.dynamics ?? [])]} />
+      <Fold title="Live Notes" items={c.live} />
+      <Fold title="In the Studio Session" items={[...c.studio, ...(c.dynamics ?? [])]} />
       {c.sourceId && <p className="mt small"><Link to={`/source/${c.sourceId}`}>All {sourceById.get(c.sourceId)?.name.toLowerCase()} guides ›</Link></p>}
     </section>
   );
@@ -88,10 +90,14 @@ export function ReferencePage() {
     if (mix && hash && !params.get('ch')) navigate({ search: `?ch=${encodeURIComponent(hash.slice(1))}`, hash: '' }, { replace: true });
   }, [mix, hash, params, navigate]);
 
+  const channelIds = mix?.channels.map((c) => c.id) ?? [];
+  const activeId = mix ? (mix.channels.find((c) => c.id === params.get('ch')) ?? mix.channels[0]).id : '';
+  useTabSwipe(channelIds, activeId, (id) => { setParams({ ch: id }, { replace: true }); window.scrollTo({ top: 0 }); }, '.ref-tabs');
+
   if (!mixId) {
     return (
       <div className="ref-scope">
-        <PageHead title="Reference mixes" desc="Settings from real sessions, converted for a live desk." />
+        <PageHead title="Reference Mixes" desc="Settings from real sessions, converted for a live desk." />
         <div className="list mt">
           {referenceMixes.map((m) => (
             <Link key={m.id} to={`/reference/${m.id}`} className="item"><span className="grow"><strong>{m.title}</strong><span className="muted small" style={{ display: 'block' }}>{m.summary}</span></span><span className="right">›</span></Link>
@@ -124,7 +130,7 @@ export function ReferencePage() {
       </div>
       <ChannelPanel key={active.id} mix={mix} c={active} refFader={refFader} />
       <details className="disclosure ref-about">
-        <summary>About this session</summary>
+        <summary>About This Session</summary>
         <div>
           <ul className="ref-list">{mix.session.map((s) => <li key={s}>{s}</li>)}</ul>
           <p className="muted small">Desk values are SoundCheck's translation for a console with an HPF, four bands, ±15 dB and Q 0.3–10. Fader levels are relative to the snare top. Set final values by ear.</p>

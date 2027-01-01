@@ -66,7 +66,7 @@ export function CardDetailModal() {
       <div className="modal-card" ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="card-title">
         {card ? <CardBody cardId={card.id} onClose={close} /> : (
           <>
-            <div className="modalhead"><h2 id="card-title">Card not found</h2><button className="close" aria-label="Close" onClick={close}>×</button></div>
+            <div className="modalhead"><h2 id="card-title">Card Not Found</h2><button className="close" aria-label="Close" onClick={close}>×</button></div>
             <p className="muted mt">This reference may have been renamed in an update. Try searching the library.</p>
           </>
         )}
@@ -102,7 +102,7 @@ function CardBody({ cardId, onClose }: { cardId: string; onClose: () => void }) 
       </div>
 
       <section className="detail-section" aria-labelledby="sec-start">
-        <h3 id="sec-start">Starting points</h3>
+        <h3 id="sec-start">Starting Points</h3>
         <div className="metricgrid">
           {card.summaryParameters.map((p, i) => (
             <div className="metric" key={i}><span>{p.label}</span><strong>{p.value}</strong>{p.context && <span style={{ display: 'block', marginTop: 3 }}>{p.context}</span>}</div>
@@ -114,7 +114,7 @@ function CardBody({ cardId, onClose }: { cardId: string; onClose: () => void }) 
             <p className="chart-caption">{card.eqExample.caption}</p>
             {card.eqExample.kind === 'response' && card.eqExample.bands && (
               <details className="disclosure">
-                <summary>Bands in this example curve</summary>
+                <summary>Bands in This Example Curve</summary>
                 <table className="band-table" aria-label="Bands drawn in the example curve">
                   <tbody>{card.eqExample.bands.map((b, i) => <tr key={i}><td>{describeBand(b)}{b.note ? ` — ${b.note}` : ''}</td></tr>)}</tbody>
                 </table>
@@ -128,31 +128,30 @@ function CardBody({ cardId, onClose }: { cardId: string; onClose: () => void }) 
             <p className="chart-caption">Illustrative {card.transfer.ratio}:1 curve. Threshold is signal-dependent — set it by watching gain reduction, not by copying a number.</p>
           </div>
         )}
-        <p className="tiny mt">Every setting is a starting point, not a universal preset.</p>
       </section>
 
       <section className="detail-section" aria-labelledby="sec-listen">
-        <h3 id="sec-listen">Listen for</h3>
+        <h3 id="sec-listen">Listen For</h3>
         <ul>{card.listenFor.map((l, i) => <li key={i}>{l}</li>)}</ul>
       </section>
 
       <section className="detail-section" aria-labelledby="sec-how">
-        <h3 id="sec-how">How to adjust</h3>
+        <h3 id="sec-how">How to Adjust</h3>
         {card.startingSteps.map((s, i) => (
           <div className="step" key={i}><div className="stepnum" aria-hidden="true">{i + 1}</div><div><span className="sr-only">Step {i + 1}: </span>{s}</div></div>
         ))}
       </section>
 
       <section className="detail-section" aria-labelledby="sec-wrong">
-        <h3 id="sec-wrong">If it sounds wrong</h3>
+        <h3 id="sec-wrong">If It Sounds Wrong</h3>
         {card.adjustmentBranches.map((b, i) => (
           <div className="branch" key={i}><strong>{b.if}</strong><span className="muted">{b.then}</span></div>
         ))}
-        <div className="warning"><strong>Watch out</strong><br />{card.safetyNotes.join(' ')}</div>
+        <div className="warning"><strong>Watch Out</strong><br />{card.safetyNotes.join(' ')}</div>
       </section>
 
       {task && (
-        <details className="disclosure" open={consoleId !== UNKNOWN_CONSOLE_ID}>
+        <details className="disclosure" open={consoleId !== UNKNOWN_CONSOLE_ID && authoritative}>
           <summary>On my {consoleShortLabel(consoleId)}</summary>
           <div>
             {consoleId === UNKNOWN_CONSOLE_ID ? (
@@ -174,7 +173,7 @@ function CardBody({ cardId, onClose }: { cardId: string; onClose: () => void }) 
       )}
 
       <details className="disclosure">
-        <summary>Sources & notes</summary>
+        <summary>Sources & Notes</summary>
         <div className="small">
           <p className="muted">Editorial status: <strong>{card.editorialStatus === 'draft' ? 'Draft — original practical advice, not yet peer reviewed' : 'Reviewed'}</strong> · Updated {card.updatedAt}</p>
           {card.applicableGenres.length > 0 && <p className="muted mt">Genres considered: {card.applicableGenres.join(', ')}. Genre notes are optional starting points.</p>}
