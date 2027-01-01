@@ -57,13 +57,13 @@ function ChannelPanel({ mix, c, refFader }: { mix: RefMix; c: RefChannel; refFad
               })}
             </tbody>
           </table>
-          {c.desk?.map((d) => (
-            <p key={d.label} className="ref-dyn"><span className="ref-dyn-label">{d.label}</span>{d.text}{d.typical && <span className="ref-typical"> Typical reggae start, not from the session.</span>}</p>
+          {c.desk?.map((d, i) => (
+            <p key={i} className="ref-dyn"><span className="ref-dyn-label">{d.label}</span>{d.text}{d.typical && <span className="ref-typical"> Typical reggae start, not from the session.</span>}</p>
           ))}
         </>
       ) : (
-        c.desk?.length ? c.desk.map((d) => (
-          <p key={d.label} className="ref-dyn"><span className="ref-dyn-label">{d.label}</span>{d.text}{d.typical && <span className="ref-typical"> Typical reggae start, not from the session.</span>}</p>
+        c.desk?.length ? c.desk.map((d, i) => (
+          <p key={i} className="ref-dyn"><span className="ref-dyn-label">{d.label}</span>{d.text}{d.typical && <span className="ref-typical"> Typical reggae start, not from the session.</span>}</p>
         )) : <p className="ref-dyn">No EQ here.</p>
       )}
 
@@ -114,7 +114,7 @@ export function ReferencePage() {
     <div className="ref-scope">
       <Link className="source-back" to="/reference">‹ Reference mixes</Link>
       <PageHead title={mix.title} />
-      <div className="chips source-tabs ref-tabs" role="tablist" aria-label="Drum channel">
+      <div className="chips source-tabs ref-tabs" role="tablist" aria-label="Channel">
         {mix.channels.map((c) => (
           <button
             key={c.id}
@@ -133,7 +133,7 @@ export function ReferencePage() {
         <summary>About This Session</summary>
         <div>
           <ul className="ref-list">{mix.session.map((s) => <li key={s}>{s}</li>)}</ul>
-          <p className="muted small">Desk values are SoundCheck's translation for a console with an HPF, four bands, ±15 dB and Q 0.3–10. Fader levels are relative to the snare top. Set final values by ear.</p>
+          <p className="muted small">Desk values are SoundCheck's translation for a console with an HPF, four bands, ±15 dB and Q 0.3–10. {mix.channels.some((c) => c.fader !== undefined) ? 'Fader levels are relative to the snare top. ' : ''}Set final values by ear.</p>
         </div>
       </details>
     </div>

@@ -25,7 +25,7 @@ export type RefChannel = {
   /** dynamics used in the studio session */
   dynamics?: string[];
   /** dynamics to set on the desk; typical = general reggae starting point, not from the session */
-  desk?: { label: 'Comp' | 'Gate'; text: string; typical?: boolean }[];
+  desk?: { label: 'Comp' | 'Gate' | 'Room' | 'Plate' | 'Delay'; text: string; typical?: boolean }[];
   /** live cautions and tips */
   live: string[];
 };
@@ -225,6 +225,44 @@ export const referenceMixes: RefMix[] = [
           'Route the lead and backing vocal channels to one bus (or DCA plus a group) and put the compressor there.',
           'Keep it to 1–2 dB. If the meter sits at 3 dB or more, raise the threshold: more than that starts pumping the band behind the vocals.',
           'Keep each vocal channel\'s own compressor; this is only a light touch on top.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'art-vocals',
+    title: 'A.R.T Vocal Chains',
+    shortTitle: 'A.R.T Vocals',
+    summary: 'Studio vocal chains for the A.R.T singers, converted for a live desk. One tab per singer.',
+    session: [
+      'Ana: one chain of six plugins in the studio session: Pro-Q 3 → Pro-MB → RCompressor → Pro-C 2 → ValhallaRoom → ValhallaPlate.',
+      'Both reverbs are inserts on her channel with a low wet mix (about 7%). Live, they become two effects sends.',
+      'EQ and multiband values are read off the graphs, so treat them as close, not exact. Numbers printed on the plugins are exact.'
+    ],
+    channels: [
+      {
+        id: 'ana', name: 'Ana Vocal', tape: 'ANA VOX', sourceId: 'lead-vocal',
+        studio: [
+          'Pro-Q 3: steep HPF around 75–80 Hz; about −1 dB wide at ~300 Hz; two dynamic bands at ~1.8 kHz and ~2.7 kHz that only dip (up to about −3 to −4 dB) when she gets harsh; a gentle high shelf, about +1.5 dB from ~8.5 kHz.',
+          'Pro-MB: four gentle bands, crossovers near 400 Hz, 1.9 kHz and 7.5 kHz, each moving only a couple of dB to keep the tone even.',
+          'RCompressor: threshold −19.5, ratio 2:1, attack 29.1 ms, release 17.6 ms, about 4.7 dB of reduction, +4.4 dB makeup.',
+          'Pro-C 2 after it: Opto style, soft knee, a second slower levelling stage (knob positions read from the screenshot, so approximate).',
+          'ValhallaRoom, 7.4% mix: Medium Room, pre-delay 10 ms, decay 0.73 s, high cut 3.8 kHz, early size 30 ms.',
+          'ValhallaPlate, 7% mix: "Large-Adamantium Vocal Air" preset, pre-delay 0 ms, decay 3.9 s, size 40%, width 100%, −1.7 dB above 14 kHz, no modulation.'
+        ],
+        console: { hpf: { freq: 80, slope: 24 }, bands: [p(300, -1, 1, 'slight mud'), p(1800, -1.5, 2.5, 'harshness'), p(2700, -2, 3, 'edge'), hs(8500, 1.5, 'air')] },
+        desk: [
+          { label: 'Comp', text: 'One compressor in place of the two: ratio 2:1–3:1, attack 25–30 ms, release 80–150 ms (or auto), soft knee, 4–6 dB of reduction on loud phrases, makeup gain to match.' },
+          { label: 'Room', text: 'Short room reverb: decay 0.7 s, pre-delay 10 ms, high cut about 4 kHz. Keep the send low: it thickens her voice rather than sounding like a space.' },
+          { label: 'Plate', text: 'Vocal plate: 3.9 s in the studio; start at 2.5–3 s live. Pre-delay 20–40 ms, high cut 10–12 kHz, low cut 150–200 Hz on the return. Send about as low as the room.' }
+        ],
+        live: [
+          'The studio cuts at 1.8 and 2.7 kHz only happen when she pushes. On the desk they are fixed cuts; if her quiet lines sound dull, halve them. If your desk can insert a dynamic EQ or de-esser, use that at 2.7 kHz instead.',
+          'The studio release (17.6 ms) is very fast. Live, that makes the stage spill in her mic pump, so use 80–150 ms.',
+          'Skip the multiband compressor live; it only moves a couple of dB.',
+          'A 7% wet mix on a studio insert is roughly a send 20 dB under her dry level. Start low and bring it up by ear, because the room adds its own reverb.',
+          'Keep the reverb sends post-fader, so the reverb follows her fader when she drops back to backing vocals.',
+          'The makeup gain and the air shelf both add level to the wedges. Watch for feedback around 2–4 kHz and 8 kHz.'
         ]
       }
     ]

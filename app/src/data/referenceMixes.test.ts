@@ -45,6 +45,7 @@ describe('reference mixes', () => {
   });
   it('links drum sources to their reference channels', () => {
     expect(referenceChannelsForSource('snare').map((r) => r.channel.id)).toEqual(['snare-top', 'snare-bottom', 'cross-stick']);
-    expect(referenceChannelsForSource('lead-vocal')).toEqual([]);
+    expect(referenceChannelsForSource('lead-vocal').map((r) => r.channel.id)).toEqual(['ana']);
+    expect(referenceChannelsForSource('choir')).toEqual([]);
   });
 });
