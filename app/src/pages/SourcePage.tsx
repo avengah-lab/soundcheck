@@ -40,7 +40,7 @@ export function SourcePage() {
       {refs.length > 0 && (
         <div className="ref-links">
           {refs.map(({ mix, channel }) => (
-            <Link key={mix.id + channel.id} className="item" to={`/reference/${mix.id}#${channel.id}`}>
+            <Link key={mix.id + channel.id} className="item" to={`/reference/${mix.id}?ch=${channel.id}`}>
               <span className="source-icon" aria-hidden="true">{channel.tape}</span>
               <span className="grow"><strong>{mix.shortTitle}: {channel.name}</strong><span className="muted small" style={{ display: 'block' }}>Desk settings from a reference mix</span></span>
               <span className="right">›</span>

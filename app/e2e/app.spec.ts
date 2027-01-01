@@ -206,17 +206,20 @@ test.describe('install help', () => {
 });
 
 test('reference mix: MRD drums', async ({ page }) => {
-  await page.goto('/source/snare');
-  await page.getByRole('link', { name: /MRD drums: Snare top/ }).click();
-  await expect(page).toHaveURL(/\/reference\/mrd-drums#snare-top$/);
-  await expect(page.getByRole('heading', { name: 'Snare top', level: 2 })).toBeInViewport();
-  const snare = page.locator('#snare-top');
-  await expect(snare.getByRole('row', { name: /HPF/ })).toContainText('150 Hz');
-  await expect(snare.getByRole('row', { name: /^2 / })).toContainText('+8 dB');
-  await page.goto('/more');
-  await page.locator('#content').getByRole('link', { name: 'Reference mixes' }).click();
-  await page.getByRole('link', { name: /MRD reggae drum mix/ }).click();
-  await expect(page.getByRole('heading', { name: 'How it compares' })).toBeVisible();
+  await page.goto('/');
+  await page.getByRole('link', { name: /MRD reggae drum settings/ }).click();
+  await expect(page.getByRole('tab', { name: 'Kick' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel')).toContainText('30 Hz');
+  await page.getByRole('tab', { name: 'Snare top' }).click();
+  await expect(page).toHaveURL(/ch=snare-top/);
+  const panel = page.getByRole('tabpanel');
+  await expect(panel.getByRole('row', { name: /HPF/ })).toContainText('150 Hz');
+  await expect(panel.getByRole('row', { name: /^2 / })).toContainText('+8 dB');
+  await page.goto('/source/toms');
+  await page.getByRole('link', { name: /MRD drums: Tom low/ }).click();
+  await expect(page.getByRole('tab', { name: 'Tom low' })).toHaveAttribute('aria-selected', 'true');
+  await page.goto('/reference/mrd-drums#hihat');
+  await expect(page.getByRole('tab', { name: 'Hi-hat' })).toHaveAttribute('aria-selected', 'true');
   const width = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(width).toBeLessThanOrEqual(0);
 });

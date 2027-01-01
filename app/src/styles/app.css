@@ -296,12 +296,8 @@ details.disclosure > div { padding-bottom: 14px; }
 .modal-card .disclosure summary { font-weight: 700; }
 
 /* Reference mixes */
-.ref-jump { margin-top: 14px; }
 .ref-links { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 4px; }
 .ref-links .source-icon { font-size: 0.6875rem; padding: 4px 7px 3px; flex: none; }
-.ref-compare { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
-.ref-compare-row { border-left: 3px solid var(--line-strong); padding-left: 12px; }
-.ref-compare-row p { margin: 4px 0 0; line-height: 1.45; }
 .ref-channel { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line-strong); scroll-margin-top: 130px; }
 .ref-channel-head { display: flex; align-items: center; gap: 12px; }
 .ref-channel-head h2 { margin: 0; font-size: 1.25rem; }
@@ -313,9 +309,6 @@ details.disclosure > div { padding-bottom: 14px; }
 .ref-table tbody th { color: var(--muted); font-weight: 700; width: 2.6em; }
 .ref-table .v { color: var(--ref-value); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ref-note { display: block; color: var(--dim); font-size: 0.8125rem; margin-top: 2px; }
-.ref-balance { max-width: 360px; margin-top: 8px; }
-.ref-balance tbody th { width: auto; }
-.ref-balance a { color: var(--text); }
 .ref-list { margin: 4px 0 0; padding-left: 20px; }
 .ref-list li { margin: 7px 0; line-height: 1.45; }
 .ref-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -325,3 +318,9 @@ details.disclosure > div { padding-bottom: 14px; }
 .ref-shortcut .source-icon { font-size: 0.6875rem; padding: 4px 7px 3px; flex: none; }
 .ref-shortcut .grow { min-width: 0; flex: 1; }
 .ref-shortcut .right { color: var(--dim); font-size: 1.2rem; }
+.ref-panel { margin-top: 6px; }
+.ref-panel .ref-table { margin-top: 10px; }
+.ref-dyn { margin: 12px 0 0; font-size: 0.9375rem; line-height: 1.45; }
+.ref-dyn-label { display: inline-block; margin-right: 8px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); vertical-align: 1px; }
+.ref-tabs .chip.active { border-color: var(--ref-value); color: var(--ref-value); background: var(--panel2); }
+.ref-about { margin-top: 28px; }

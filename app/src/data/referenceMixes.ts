@@ -34,9 +34,7 @@ export type RefMix = {
   shortTitle: string;
   summary: string;
   session: string[];
-  compare: { channel: string; typical: string; here: string }[];
   channels: RefChannel[];
-  balanceNote: string;
 };
 
 const p = (freq: number, gain: number, q: number, note?: string): EqBand => ({ type: 'peak', freq, gain, q, ...(note ? { note } : {}) });
@@ -56,16 +54,6 @@ export const referenceMixes: RefMix[] = [
       'Session tempo 72 BPM.',
       'Graph values are read off the screenshots, so treat them as close, not exact. The cross-stick channel has no plugins, and the second kick EQ and the right overhead were not in the screenshots.'
     ],
-    compare: [
-      { channel: 'Kick', typical: 'HPF ~35 Hz, −4 dB around 250–450 Hz, small click ~3 kHz', here: 'Same HPF and click, but 100 Hz–1 kHz is cut 10–50 dB. Only the 40–70 Hz thump and the click are left.' },
-      { channel: 'Snare', typical: 'HPF 70–100 Hz, no body boost, small 3–4 kHz lift, cut ring', here: 'Uses the timbale EQ: HPF 150 Hz, boosts 200 Hz and 550 Hz (the ring), big high shelf. Plus a transient shaper for attack.' },
-      { channel: 'Hi-hat', typical: 'HPF 200–300 Hz, small cut 4–8 kHz', here: 'Gentle roll-off below ~1 kHz, +4 dB shelf above 7 kHz, with dynamic cuts that only catch harsh hits.' },
-      { channel: 'Toms', typical: 'HPF 60–100 Hz, −4 dB at 300–600 Hz, small lift 3–5 kHz', here: 'Same shape, far deeper: −10 to −35 dB between 250 Hz and 1.2 kHz, +7 to +13 dB at 5–7 kHz.' },
-      { channel: 'Overheads', typical: 'HPF 150–400 Hz, cymbals only, faders low', here: 'Everything under ~1 kHz is 15–40 dB down, so only cymbals are left. Lowest faders in the mix.' },
-      { channel: 'Drum bus', typical: 'Light compression, if any', here: 'Pultec low trick at 60 Hz, broad 10 kHz air, and a limiter that mostly adds level.' }
-    ],
-    balanceNote:
-      'Faders from the session, relative to the snare top. The samples were recorded at their own levels, so use this as the balance order, not exact dB.',
     channels: [
       {
         id: 'kick', name: 'Kick', tape: 'KICK', sourceId: 'kick', fader: -18.1,
